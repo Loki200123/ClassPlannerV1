@@ -1,5 +1,5 @@
 # Imports the upcoming De Anza class schedules from Banner every 3 days and saves them to the
-# `schedule-data` branch, which the website reads. If an import fails or comes back empty,
+# `schedule-data` branch, which the website reads. (Scheduled runs need this file on main.) If an import fails or comes back empty,
 # the run fails and GitHub emails the repo owner.
 name: import-schedule
 on:

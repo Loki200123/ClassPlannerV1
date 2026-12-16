@@ -1,0 +1,32 @@
+name: prereq-probe
+on: { push: { branches: [prereq-probe] } }
+permissions: { contents: write }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: |
+          set +e
+          mkdir out && cd out
+          UA="ClassPlannerV1 (student project)"
+          F=https://reg.oci.fhda.edu/StudentRegistrationSsb/ssb
+          J="-s -m 60 -A \"$UA\" -b fj -c fj"
+          curl -s -m 60 -A "$UA" -c fj -b fj -d "term=202732&studyPath=&studyPathText=&startDatepicker=&endDatepicker=" "$F/term/search?mode=search" -o fh-term.txt
+          for crn in 01794 38443 34753; do
+            for ep in getSectionPrerequisites getCourseDescription getRestrictions getCorequisites getSectionCatalogDetails; do
+              curl -s -m 60 -A "$UA" -c fj -b fj -d "term=202732&courseReferenceNumber=$crn" "$F/searchResults/$ep" -o "fh-$ep-$crn.html"
+            done
+          done
+          curl -s -m 60 -A "$UA" -c fj -b fj "$F/courseSearchResults/getPrerequisites?term=202732&subjectCode=PHYS&courseNumber=4B" -o fh-catprereq-PHYS4B.html
+          curl -s -m 60 -A "$UA" -c fj -b fj "$F/courseSearchResults/getCourseDescription?term=202732&subjectCode=PHYS&courseNumber=4B" -o fh-catdesc-PHYS4B.html
+          C=https://ords.ccsf.edu:8100/PROD
+          for sc in "PHYC 4B" "MATH 110B" "CS 111B"; do set -- $sc
+            curl -s -m 60 -A "$UA" "$C/bwckctlg.p_disp_course_detail?cat_term_in=202730&subj_code_in=$1&crse_numb_in=$2" -o "cc-detail-$1$2.html"
+          done
+          curl -s -m 120 -A "$UA" "$C/bwckctlg.p_display_courses?term_in=202730&one_subj=PHYC&sel_crse_strt=&sel_crse_end=&sel_subj=&sel_levl=&sel_schd=&sel_coll=&sel_divs=&sel_dept=&sel_attr=" -o cc-catalog-PHYC.html
+          curl -s -m 120 -A "$UA" "$C/bwckctlg.p_display_courses?term_in=202730&one_subj=MATH&sel_crse_strt=&sel_crse_end=&sel_subj=&sel_levl=&sel_schd=&sel_coll=&sel_divs=&sel_dept=&sel_attr=" -o cc-catalog-MATH.html
+          ls -la
+          rm -f fj
+          git init -q -b prereq-probe-results && git config user.name gha && git config user.email gha@users.noreply.github.com
+          git add -A && git commit -qm probe && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" prereq-probe-results

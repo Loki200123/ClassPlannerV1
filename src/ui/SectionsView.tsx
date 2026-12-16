@@ -202,8 +202,8 @@ export function SectionsView({ collegeId, collegeName, defaultTerm, plan, availa
   if (index && terms.length === 0) {
     return (
       <div className="next-up">
-        <strong>Class times for {collegeName} aren’t available yet.</strong> De Anza is the first college with live
-        class times; the others are being added.
+        <strong>Class times for {collegeName} aren’t available yet.</strong> Live class times are ready for De Anza and
+        City College of San Francisco; Skyline and College of San Mateo are being added.
       </div>
     );
   }

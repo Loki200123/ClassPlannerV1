@@ -1,6 +1,7 @@
-# Imports the upcoming De Anza class schedules from Banner every 3 days and saves them to the
-# `schedule-data` branch, which the website reads. (Scheduled runs need this file on main.) If an import fails or comes back empty,
-# the run fails and GitHub emails the repo owner.
+# Imports upcoming class schedules (De Anza, CCSF) every 3 days and saves them to the `schedule-data`
+# branch, which the website reads. Scheduled runs only happen once this file is on the main branch.
+# If a college's import fails, its previous data is kept, the run is marked failed, and GitHub emails
+# the repo owner.
 name: import-schedule
 on:
   schedule:
@@ -11,6 +12,7 @@ on:
     paths:
       - scripts/import-schedule.ts
       - src/adapters/fhda/banner.ts
+      - src/adapters/ccsf/schedule.ts
       - .github/workflows/import-schedule.yml
 permissions:
   contents: write
@@ -20,7 +22,7 @@ concurrency:
 jobs:
   import:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 90 # CCSF seats are read one section at a time (~35 min)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,11 +30,19 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
-      - name: Import De Anza terms
+      - name: Start from the current data
+        run: |
+          git clone -q --depth 1 -b schedule-data "https://github.com/${{ github.repository }}.git" schedule-out || mkdir -p schedule-out
+          rm -rf schedule-out/.git
+      - name: Import De Anza and CCSF
+        id: import
+        continue-on-error: true
         run: npx tsx scripts/import-schedule.ts schedule-out
       - name: Save to the schedule-data branch
+        if: always()
         run: |
           cd schedule-out
+          test -f index.json || { echo "nothing to save"; exit 1; }
           cat index.json
           git init -q -b schedule-data
           git config user.name "github-actions"
@@ -41,3 +51,8 @@ jobs:
           git commit -qm "Schedule data $(date -u +%Y-%m-%dT%H:%MZ)"
           # one commit only (force push), so old schedules don't pile up in the repo
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" schedule-data
+      - name: Report a failed import
+        if: steps.import.outcome == 'failure'
+        run: |
+          echo "One of the colleges failed to import; its previous data was kept. See the Import step's log."
+          exit 1

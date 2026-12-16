@@ -1,0 +1,721 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/transitional.dtd">
+<HTML lang="en">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="Pragma" name="Cache-Control" content="no-cache">
+<meta http-equiv="Cache-Control" name="Cache-Control" content="no-cache">
+<LINK REL="stylesheet" HREF="/css/web_defaultapp.css" TYPE="text/css">
+<LINK REL="stylesheet" HREF="/css/web_defaultprint.css" TYPE="text/css" media="print">
+<link rel="stylesheet" type="text/css" href="/css/app-overrides.css">
+<link rel="stylesheet" type="text/css" href="/css/common-platform.css">
+<link rel="stylesheet" type="text/css" href="/css/common-controls.css">
+<LINK REL="stylesheet" type="text/css" href="/css/jquery/jquery.autocomplete.css">
+<LINK REL="stylesheet" type="text/css" href="/css/cascade.css">
+<!--[if IE 6]><link href="/css/ie6.css" rel="stylesheet" type="text/css"><![endif]-->
+<!--[if IE 7]><link href="/css/ie7.css" rel="stylesheet" type="text/css"><![endif]-->
+<!--[if IE 8]><link href="/css/ie8.css" rel="stylesheet" type="text/css"><![endif]-->
+<LINK REL="stylesheet" type="text/css" href="/css/cascade-print.css" media="print">
+<script type="text/javascript" src="/js/jquery-1.6.1.min.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.includeMany-1.2.0.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.history.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery-ui-personalized-1.5.3.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.colorpicker.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.autocomplete.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.form.js"></script>
+<script type="text/javascript" src="/js/jquery/json2xml.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.jsonp-2.1.3.min.js"></script>
+<script type="text/javascript" src="/js/serviceProperties.js"></script>
+<script type="text/javascript" src="/js/common-controls-min.js"></script>
+<script type="text/javascript" src="/js/common-integrate-min.js"></script>
+<script type="text/javascript" src="/js/common-navigation-min.js"></script>
+<script type="text/javascript" src="/js/common-platform-min.js"></script>
+<script type="text/javascript" src="/js/cascade-utils-min.js"></script>
+<script type="text/javascript" src="/js/cascade-controls-min.js"></script>
+<script type="text/javascript" src="/js/udcxml-service-min.js"></script>
+<script type="text/javascript" src="/js/cascade-parser-min.js"></script>
+<script type="text/javascript" src="/js/cascade-ext-min.js"></script>
+<title>Class Schedule Listing</title>
+<meta http-equiv="Content-Script-Type" name="Default_Script_Language" content="text/javascript">
+<SCRIPT LANGUAGE="JavaScript" TYPE="text/javascript">
+<!-- Hide JavaScript from older browsers 
+window.onunload = function() {submitcount=0;}
+var submitcount=0;
+function checkSubmit() {
+if (submitcount == 0)
+   {
+   submitcount++;
+   return true;
+   }
+else
+   {
+alert("Your changes have already been submitted.");
+   return false;
+   }
+}
+//  End script hiding -->
+</SCRIPT>
+<SCRIPT LANGUAGE="JavaScript" TYPE="text/javascript">
+<!-- Hide JavaScript from older browsers 
+//  Function to open a window
+function windowOpen(window_url) {
+   helpWin = window.open(window_url,'','toolbar=yes,status=no,scrollbars=yes,menubar=yes,resizable=yes,directories=no,location=no,width=350,height=400');
+   if (document.images) { 
+       if (helpWin) helpWin.focus()
+   }
+}
+//  End script hiding -->
+</SCRIPT>
+<SCRIPT LANGUAGE="JavaScript" TYPE="text/javascript">
+<!-- Hide JavaScript from older browsers 
+var level_depth = "0";
+var userDetails = "";
+var wcMessage = "";
+var locale_val = "AMERICAN_AMERICA";
+var locale_lang = "en_US";
+var help_width= "450";
+var help_height = "500";
+//  End script hiding -->
+</SCRIPT>
+</head>
+<body>
+<div class="headerwrapperdiv">
+<div class="pageheaderdiv1">
+<a href="#main_content" onMouseover="window.status='Go to Main Content'; return true" onMouseout="window.status=''; return true" OnFocus="window.status='Go to Main Content'; return true" onBlur="window.status=''; return true" class="skiplinks">Go to Main Content</a>
+<h1>City College of San Francisco (PROD)</h1></DIV><div class="headerlinksdiv">
+</DIV>
+<table  CLASS="plaintable" SUMMARY="This table displays Menu Items and Banner Search textbox." WIDTH="100%">
+<tr>
+<TD CLASS="pldefault">
+<div class="headerlinksdiv2">
+&nbsp;
+</div>
+</TD>
+<TD CLASS="pldefault"><p class="rightaligntext" /p>
+<SPAN class="pageheaderlinks">
+<a href="/wtlhelp/twbhhelp.htm" accesskey="H" onClick="popup = window.open('/wtlhelp/twbhhelp.htm', 'PopupPage','height=500,width=450,scrollbars=yes,resizable=yes'); return false" target="_blank" onMouseOver="window.status='';  return true" onMouseOut="window.status=''; return true"onFocus="window.status='';  return true" onBlur="window.status=''; return true"  class="submenulinktext2">HELP</a>
+|
+<a href="twbkwbis.P_Logout" accesskey="3" class="submenulinktext2">EXIT</a>
+</span>
+</TD>
+</tr>
+</table>
+</DIV>
+<div class="pagetitlediv">
+<table  CLASS="plaintable" SUMMARY="This table displays title and static header displays." WIDTH="100%">
+<tr>
+<TD CLASS="pldefault">
+<h2>Class Schedule Listing</h2>
+</TD>
+<TD CLASS="pldefault">
+&nbsp;
+</TD>
+<TD CLASS="pldefault"><p class="rightaligntext" /p>
+<div class="staticheaders">
+Spring 2027<br>
+Dec 15, 2026<br>
+</div>
+</TD>
+</tr>
+<tr>
+<TD class="bg3" width="100%" colSpan=3><img src="/wtlgifs/web_transparent.gif" alt="Transparent Image" CLASS="headerImg" TITLE="Transparent Image"  NAME="web_transparent" HSPACE=0 VSPACE=0 BORDER=0 HEIGHT=3 WIDTH=10 /></TD>
+</tr>
+</table>
+<a name="main_content"></a>
+</DIV>
+<div class="pagebodydiv">
+<!--  ** END OF twbkwbis.P_OpenDoc **  -->
+<br />
+
+<input type="hidden" name="sel_crn" value="dummy" />
+<input type="hidden" name="assoc_term_in" value="dummy" />
+<input type="hidden" name="ADD_BTN" value="dummy" />
+<table  CLASS="datadisplaytable" SUMMARY="This layout table is used to present the sections found" width="100%"><caption class="captiontext">Sections Found</caption>
+<tr>
+<th CLASS="ddtitle" scope="colgroup" ><a href="/PROD/bwckschd.p_disp_detail_sched?term_in=202730&amp;crn_in=33632">Calculus I - 33632 - MATH 110A - 001</a></th>
+</tr>
+<tr>
+<TD CLASS="dddefault">
+<SPAN class="fieldlabeltext">Associated Term: </SPAN>Spring 2027 
+<br />
+<SPAN class="fieldlabeltext">Registration Dates: </SPAN>Sep 23, 2026 to Nov 12, 2027 
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Attributes: </SPAN>CalGETC 2: Math & Quant Reason, CCSF 2: Mathematics 
+<br />
+<br />
+Ocean Campus
+<br />
+Lecture Schedule Type
+<br />
+Lecture and/or Discussion Instructional Method
+<br />
+       5.000 Credits
+<br />
+<a href="/PROD/bwckschd.p_disp_syllabus?term_in=202730&amp;crn_in=33632">Syllabus Available</a>
+<br />
+<a href="/PROD/bwckctlg.p_display_courses?term_in=202730&amp;one_subj=MATH&amp;sel_crse_strt=110A&amp;sel_crse_end=110A&amp;sel_subj=&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">View Catalog Entry</a>
+<br />
+<br />
+<table  CLASS="datadisplaytable" SUMMARY="This table lists the scheduled meeting times and assigned instructors for this class.."><caption class="captiontext">Scheduled Meeting Times</caption>
+<tr>
+<th CLASS="ddheader" scope="col" >Type</th>
+<th CLASS="ddheader" scope="col" >Time</th>
+<th CLASS="ddheader" scope="col" >Days</th>
+<th CLASS="ddheader" scope="col" >Where</th>
+<th CLASS="ddheader" scope="col" >Date Range</th>
+<th CLASS="ddheader" scope="col" >Schedule Type</th>
+<th CLASS="ddheader" scope="col" >Instructors</th>
+</tr>
+<tr>
+<td CLASS="dddefault">Class (CLAS)</td>
+<td CLASS="dddefault">8:40 AM - 10:55 AM</td>
+<td CLASS="dddefault">MW</td>
+<td CLASS="dddefault">Judson Village 806</td>
+<td CLASS="dddefault">Jan 15, 2027 - May 26, 2027</td>
+<td CLASS="dddefault">Lecture</td>
+<td CLASS="dddefault">Isam   Dudum (<ABBR title= "Primary">P</ABBR>)<a href="mailto:idudum@ccsf.edu"    target="Isam Dudum" ><img src="/wtlgifs/web_email.gif" CLASS="headerImg" TITLE=""  NAME="web_email" HSPACE=0 VSPACE=0 BORDER=0 HEIGHT=32 WIDTH=32 /></a></td>
+</tr>
+</table>
+<br />
+<br />
+</TD>
+</tr>
+<tr>
+<th CLASS="ddtitle" scope="colgroup" ><a href="/PROD/bwckschd.p_disp_detail_sched?term_in=202730&amp;crn_in=32359">Calculus I - 32359 - MATH 110A - 002</a></th>
+</tr>
+<tr>
+<TD CLASS="dddefault">
+<SPAN class="fieldlabeltext">Associated Term: </SPAN>Spring 2027 
+<br />
+<SPAN class="fieldlabeltext">Registration Dates: </SPAN>Sep 23, 2026 to Nov 12, 2027 
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Attributes: </SPAN>CalGETC 2: Math & Quant Reason, CCSF 2: Mathematics 
+<br />
+<br />
+Ocean Campus
+<br />
+Lecture Schedule Type
+<br />
+Lecture and/or Discussion Instructional Method
+<br />
+       5.000 Credits
+<br />
+<a href="/PROD/bwckschd.p_disp_syllabus?term_in=202730&amp;crn_in=32359">Syllabus Available</a>
+<br />
+<a href="/PROD/bwckctlg.p_display_courses?term_in=202730&amp;one_subj=MATH&amp;sel_crse_strt=110A&amp;sel_crse_end=110A&amp;sel_subj=&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">View Catalog Entry</a>
+<br />
+<br />
+<table  CLASS="datadisplaytable" SUMMARY="This table lists the scheduled meeting times and assigned instructors for this class.."><caption class="captiontext">Scheduled Meeting Times</caption>
+<tr>
+<th CLASS="ddheader" scope="col" >Type</th>
+<th CLASS="ddheader" scope="col" >Time</th>
+<th CLASS="ddheader" scope="col" >Days</th>
+<th CLASS="ddheader" scope="col" >Where</th>
+<th CLASS="ddheader" scope="col" >Date Range</th>
+<th CLASS="ddheader" scope="col" >Schedule Type</th>
+<th CLASS="ddheader" scope="col" >Instructors</th>
+</tr>
+<tr>
+<td CLASS="dddefault">Class (CLAS)</td>
+<td CLASS="dddefault">11:10 AM - 1:25 PM</td>
+<td CLASS="dddefault">MW</td>
+<td CLASS="dddefault">Judson Village 806</td>
+<td CLASS="dddefault">Jan 15, 2027 - May 26, 2027</td>
+<td CLASS="dddefault">Lecture</td>
+<td CLASS="dddefault">Isam   Dudum (<ABBR title= "Primary">P</ABBR>)<a href="mailto:idudum@ccsf.edu"    target="Isam Dudum" ><img src="/wtlgifs/web_email.gif" CLASS="headerImg" TITLE=""  NAME="web_email" HSPACE=0 VSPACE=0 BORDER=0 HEIGHT=32 WIDTH=32 /></a></td>
+</tr>
+</table>
+<br />
+<br />
+</TD>
+</tr>
+<tr>
+<th CLASS="ddtitle" scope="colgroup" ><a href="/PROD/bwckschd.p_disp_detail_sched?term_in=202730&amp;crn_in=30229">Calculus I - 30229 - MATH 110A - 003</a></th>
+</tr>
+<tr>
+<TD CLASS="dddefault">
+Some seats have been reserved for students in the Metro Transfer Program.
+<br />
+<SPAN class="fieldlabeltext">Associated Term: </SPAN>Spring 2027 
+<br />
+<SPAN class="fieldlabeltext">Registration Dates: </SPAN>Sep 23, 2026 to Nov 12, 2027 
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Attributes: </SPAN>CalGETC 2: Math & Quant Reason, CCSF 2: Mathematics 
+<br />
+<br />
+Ocean Campus
+<br />
+Lecture Schedule Type
+<br />
+Lecture and/or Discussion Instructional Method
+<br />
+       5.000 Credits
+<br />
+<a href="/PROD/bwckschd.p_disp_syllabus?term_in=202730&amp;crn_in=30229">Syllabus Available</a>
+<br />
+<a href="/PROD/bwckctlg.p_display_courses?term_in=202730&amp;one_subj=MATH&amp;sel_crse_strt=110A&amp;sel_crse_end=110A&amp;sel_subj=&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">View Catalog Entry</a>
+<br />
+<br />
+<table  CLASS="datadisplaytable" SUMMARY="This table lists the scheduled meeting times and assigned instructors for this class.."><caption class="captiontext">Scheduled Meeting Times</caption>
+<tr>
+<th CLASS="ddheader" scope="col" >Type</th>
+<th CLASS="ddheader" scope="col" >Time</th>
+<th CLASS="ddheader" scope="col" >Days</th>
+<th CLASS="ddheader" scope="col" >Where</th>
+<th CLASS="ddheader" scope="col" >Date Range</th>
+<th CLASS="ddheader" scope="col" >Schedule Type</th>
+<th CLASS="ddheader" scope="col" >Instructors</th>
+</tr>
+<tr>
+<td CLASS="dddefault">Class (CLAS)</td>
+<td CLASS="dddefault">11:10 AM - 12:15 PM</td>
+<td CLASS="dddefault">MTWR</td>
+<td CLASS="dddefault">Student Health Center 205</td>
+<td CLASS="dddefault">Jan 15, 2027 - May 26, 2027</td>
+<td CLASS="dddefault">Lecture</td>
+<td CLASS="dddefault">Mary Teresa  Bravewoman (<ABBR title= "Primary">P</ABBR>)<a href="mailto:mbravewo@ccsf.edu"    target="Mary T. Bravewoman" ><img src="/wtlgifs/web_email.gif" CLASS="headerImg" TITLE=""  NAME="web_email" HSPACE=0 VSPACE=0 BORDER=0 HEIGHT=32 WIDTH=32 /></a></td>
+</tr>
+</table>
+<br />
+<br />
+</TD>
+</tr>
+<tr>
+<th CLASS="ddtitle" scope="colgroup" ><a href="/PROD/bwckschd.p_disp_detail_sched?term_in=202730&amp;crn_in=31699">General College Chemistry - 31699 - CHEM 101A - 101</a></th>
+</tr>
+<tr>
+<TD CLASS="dddefault">
+This section will be a conventional, in-person course at the Ocean Campus and attendance will be required at all meetings. Students will also need to participate via Canvas, which must be accessed using an internet-enabled device.
+<br />
+<SPAN class="fieldlabeltext">Associated Term: </SPAN>Spring 2027 
+<br />
+<SPAN class="fieldlabeltext">Registration Dates: </SPAN>Sep 23, 2026 to Nov 12, 2027 
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Attributes: </SPAN>CalGETC 5A: Physical Sciences, CalGETC 5C: Science Laboratory, InsMa: Low-Cost Material, CCSF 5: Natural Sciences 
+<br />
+<br />
+Ocean Campus
+<br />
+Lecture/Lab Schedule Type
+<br />
+       6.000 Credits
+<br />
+<a href="/PROD/bwckschd.p_disp_syllabus?term_in=202730&amp;crn_in=31699">Syllabus Available</a>
+<br />
+<a href="/PROD/bwckctlg.p_display_courses?term_in=202730&amp;one_subj=CHEM&amp;sel_crse_strt=101A&amp;sel_crse_end=101A&amp;sel_subj=&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">View Catalog Entry</a>
+<br />
+<br />
+<table  CLASS="datadisplaytable" SUMMARY="This table lists the scheduled meeting times and assigned instructors for this class.."><caption class="captiontext">Scheduled Meeting Times</caption>
+<tr>
+<th CLASS="ddheader" scope="col" >Type</th>
+<th CLASS="ddheader" scope="col" >Time</th>
+<th CLASS="ddheader" scope="col" >Days</th>
+<th CLASS="ddheader" scope="col" >Where</th>
+<th CLASS="ddheader" scope="col" >Date Range</th>
+<th CLASS="ddheader" scope="col" >Schedule Type</th>
+<th CLASS="ddheader" scope="col" >Instructors</th>
+</tr>
+<tr>
+<td CLASS="dddefault">Class (CLAS)</td>
+<td CLASS="dddefault">10:10 AM - 12:00 PM</td>
+<td CLASS="dddefault">MW</td>
+<td CLASS="dddefault">STEAM Building 104</td>
+<td CLASS="dddefault">Jan 15, 2027 - May 26, 2027</td>
+<td CLASS="dddefault">Lecture</td>
+<td CLASS="dddefault">Christina   Stuart (<ABBR title= "Primary">P</ABBR>)<a href="mailto:cstuart@ccsf.edu"    target="Christina Stuart" ><img src="/wtlgifs/web_email.gif" CLASS="headerImg" TITLE=""  NAME="web_email" HSPACE=0 VSPACE=0 BORDER=0 HEIGHT=32 WIDTH=32 /></a></td>
+</tr>
+<tr>
+<td CLASS="dddefault">Lab (LAB)</td>
+<td CLASS="dddefault">1:10 PM - 4:00 PM</td>
+<td CLASS="dddefault">MW</td>
+<td CLASS="dddefault">STEAM Building 415</td>
+<td CLASS="dddefault">Jan 15, 2027 - May 26, 2027</td>
+<td CLASS="dddefault">Lab .85</td>
+<td CLASS="dddefault">Christina   Stuart <a href="mailto:cstuart@ccsf.edu"    target="Christina Stuart" ><img src="/wtlgifs/web_email.gif" CLASS="headerImg" TITLE=""  NAME="web_email" HSPACE=0 VSPACE=0 BORDER=0 HEIGHT=32 WIDTH=32 /></a></td>
+</tr>
+</table>
+<br />
+<br />
+</TD>
+</tr>
+<tr>
+<th CLASS="ddtitle" scope="colgroup" ><a href="/PROD/bwckschd.p_disp_detail_sched?term_in=202730&amp;crn_in=36744">Mechanics for Sci and Engn - 36744 - PHYC   4A - 001</a></th>
+</tr>
+<tr>
+<TD CLASS="dddefault">
+<SPAN class="fieldlabeltext">Associated Term: </SPAN>Spring 2027 
+<br />
+<SPAN class="fieldlabeltext">Registration Dates: </SPAN>Sep 23, 2026 to Nov 12, 2027 
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Attributes: </SPAN>CalGETC 5A: Physical Sciences, CCSF 5: Natural Sciences 
+<br />
+<br />
+Ocean Campus
+<br />
+Lecture/Lab Schedule Type
+<br />
+Lecture and/or Discussion Instructional Method
+<br />
+       3.000 Credits
+<br />
+<a href="/PROD/bwckschd.p_disp_syllabus?term_in=202730&amp;crn_in=36744">Syllabus Available</a>
+<br />
+<a href="/PROD/bwckctlg.p_display_courses?term_in=202730&amp;one_subj=PHYC&amp;sel_crse_strt=++4A&amp;sel_crse_end=++4A&amp;sel_subj=&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">View Catalog Entry</a>
+<br />
+<br />
+<table  CLASS="datadisplaytable" SUMMARY="This table lists the scheduled meeting times and assigned instructors for this class.."><caption class="captiontext">Scheduled Meeting Times</caption>
+<tr>
+<th CLASS="ddheader" scope="col" >Type</th>
+<th CLASS="ddheader" scope="col" >Time</th>
+<th CLASS="ddheader" scope="col" >Days</th>
+<th CLASS="ddheader" scope="col" >Where</th>
+<th CLASS="ddheader" scope="col" >Date Range</th>
+<th CLASS="ddheader" scope="col" >Schedule Type</th>
+<th CLASS="ddheader" scope="col" >Instructors</th>
+</tr>
+<tr>
+<td CLASS="dddefault">Class (CLAS)</td>
+<td CLASS="dddefault">11:10 AM - 12:00 PM</td>
+<td CLASS="dddefault">MWF</td>
+<td CLASS="dddefault">Science Building 100</td>
+<td CLASS="dddefault">Jan 15, 2027 - May 26, 2027</td>
+<td CLASS="dddefault">Lecture</td>
+<td CLASS="dddefault">Roger S.  King (<ABBR title= "Primary">P</ABBR>)<a href="mailto:rking@ccsf.edu"    target="Roger S. King" ><img src="/wtlgifs/web_email.gif" CLASS="headerImg" TITLE=""  NAME="web_email" HSPACE=0 VSPACE=0 BORDER=0 HEIGHT=32 WIDTH=32 /></a></td>
+</tr>
+<tr>
+<td CLASS="dddefault">Lab (LAB)</td>
+<td CLASS="dddefault">10:10 AM - 11:00 AM</td>
+<td CLASS="dddefault">M</td>
+<td CLASS="dddefault">Science Building 108</td>
+<td CLASS="dddefault">Jan 15, 2027 - May 26, 2027</td>
+<td CLASS="dddefault">Lab .85</td>
+<td CLASS="dddefault"><ABBR title = "To Be Announced">TBA</ABBR></td>
+</tr>
+</table>
+<br />
+<br />
+</TD>
+</tr>
+<tr>
+<th CLASS="ddtitle" scope="colgroup" ><a href="/PROD/bwckschd.p_disp_detail_sched?term_in=202730&amp;crn_in=31648">The Black Experience in California - 31648 - AFAM  40 - 881</a></th>
+</tr>
+<tr>
+<TD CLASS="dddefault">
+This class requires live online meetings and the use of Canvas with no required in-person meetings. Live online meetings require the use of CityZoom, Zoom’s web conferencing platform in Canvas, using an internet enabled device. Students will also complete coursework in Canvas, which must be accessed using an internet-enabled device. This class is part of <a href="https://ccsf.edu/cityonline">CityOnline</a> and is 18 weeks. For student support and other services, students can check <a href="https://ccsf.instructure.com/courses/39802/pages/welcome">Welcome to CityOnline</a>.
+<br />
+<SPAN class="fieldlabeltext">Associated Term: </SPAN>Spring 2027 
+<br />
+<SPAN class="fieldlabeltext">Registration Dates: </SPAN>Sep 23, 2026 to Nov 12, 2027 
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Attributes: </SPAN> African American Studies, CalGETC 3B: Humanities, CalGETC 6: Ethnic Studies, CCSF 4: Social/Behavioral Sci, CCSF 6: Ethnic Studies 
+<br />
+<br />
+Online Campus
+<br />
+Online Learning Schedule Type
+<br />
+       3.000 Credits
+<br />
+<a href="/PROD/bwckschd.p_disp_syllabus?term_in=202730&amp;crn_in=31648">Syllabus Available</a>
+<br />
+<a href="/PROD/bwckctlg.p_display_courses?term_in=202730&amp;one_subj=AFAM&amp;sel_crse_strt=+40&amp;sel_crse_end=+40&amp;sel_subj=&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">View Catalog Entry</a>
+<br />
+<br />
+<table  CLASS="datadisplaytable" SUMMARY="This table lists the scheduled meeting times and assigned instructors for this class.."><caption class="captiontext">Scheduled Meeting Times</caption>
+<tr>
+<th CLASS="ddheader" scope="col" >Type</th>
+<th CLASS="ddheader" scope="col" >Time</th>
+<th CLASS="ddheader" scope="col" >Days</th>
+<th CLASS="ddheader" scope="col" >Where</th>
+<th CLASS="ddheader" scope="col" >Date Range</th>
+<th CLASS="ddheader" scope="col" >Schedule Type</th>
+<th CLASS="ddheader" scope="col" >Instructors</th>
+</tr>
+<tr>
+<td CLASS="dddefault">To Be Arranged (TBA)</td>
+<td CLASS="dddefault"><ABBR title = "To Be Announced">TBA</ABBR></td>
+<td CLASS="dddefault">&nbsp;</td>
+<td CLASS="dddefault"><ABBR title = "To Be Announced">TBA</ABBR></td>
+<td CLASS="dddefault">Jan 15, 2027 - May 26, 2027</td>
+<td CLASS="dddefault">Online Learning</td>
+<td CLASS="dddefault">Shanice   Robinson (<ABBR title= "Primary">P</ABBR>)<a href="mailto:srobinson@ccsf.edu"    target="Shanice Robinson" ><img src="/wtlgifs/web_email.gif" CLASS="headerImg" TITLE=""  NAME="web_email" HSPACE=0 VSPACE=0 BORDER=0 HEIGHT=32 WIDTH=32 /></a></td>
+</tr>
+<tr>
+<td CLASS="dddefault">Class (CLAS)</td>
+<td CLASS="dddefault">9:30 AM - 11:00 AM</td>
+<td CLASS="dddefault">M</td>
+<td CLASS="dddefault">Judson Village 803</td>
+<td CLASS="dddefault">Jan 25, 2027 - Jan 25, 2027</td>
+<td CLASS="dddefault">Lecture</td>
+<td CLASS="dddefault"><ABBR title = "To Be Announced">TBA</ABBR></td>
+</tr>
+<tr>
+<td CLASS="dddefault">Class (CLAS)</td>
+<td CLASS="dddefault">9:30 AM - 11:00 AM</td>
+<td CLASS="dddefault">M</td>
+<td CLASS="dddefault">Judson Village 803</td>
+<td CLASS="dddefault">Feb 08, 2027 - Feb 08, 2027</td>
+<td CLASS="dddefault">Lecture</td>
+<td CLASS="dddefault"><ABBR title = "To Be Announced">TBA</ABBR></td>
+</tr>
+<tr>
+<td CLASS="dddefault">Class (CLAS)</td>
+<td CLASS="dddefault">9:30 AM - 11:00 AM</td>
+<td CLASS="dddefault">M</td>
+<td CLASS="dddefault">Judson Village 803</td>
+<td CLASS="dddefault">Mar 08, 2027 - Mar 08, 2027</td>
+<td CLASS="dddefault">Lecture</td>
+<td CLASS="dddefault"><ABBR title = "To Be Announced">TBA</ABBR></td>
+</tr>
+<tr>
+<td CLASS="dddefault">Class (CLAS)</td>
+<td CLASS="dddefault">9:30 AM - 11:00 AM</td>
+<td CLASS="dddefault">M</td>
+<td CLASS="dddefault">Judson Village 803</td>
+<td CLASS="dddefault">Apr 05, 2027 - Apr 05, 2027</td>
+<td CLASS="dddefault">Lecture</td>
+<td CLASS="dddefault"><ABBR title = "To Be Announced">TBA</ABBR></td>
+</tr>
+<tr>
+<td CLASS="dddefault">Class (CLAS)</td>
+<td CLASS="dddefault">9:30 AM - 11:00 AM</td>
+<td CLASS="dddefault">M</td>
+<td CLASS="dddefault">Judson Village 803</td>
+<td CLASS="dddefault">May 10, 2027 - May 10, 2027</td>
+<td CLASS="dddefault">Lecture</td>
+<td CLASS="dddefault"><ABBR title = "To Be Announced">TBA</ABBR></td>
+</tr>
+</table>
+<br />
+<br />
+</TD>
+</tr>
+<tr>
+<th CLASS="ddtitle" scope="colgroup" ><a href="/PROD/bwckschd.p_disp_detail_sched?term_in=202730&amp;crn_in=35633">Introduction to Social and Cultural Anthropology - 35633 - ANTH   3 - 961</a></th>
+</tr>
+<tr>
+<TD CLASS="dddefault">
+This section has a special focus on Japan and Japanese culture. This hybrid class is held at the Chinatown/North Beach Center (808 Kearny Street),  and requires use of Canvas with 12 required in-person Monday evening meetings from 5:10-7:25pm. Students will complete coursework in Canvas, which must be accessed using an internet-enabled device. This class is part of <a href="https://ccsf.edu/cityonline">CityOnline</a> and is 12 weeks and begins on 2/22/26. For student support and other services, students can check <a href="https://ccsf.instructure.com/courses/39802/pages/welcome">Welcome to CityOnline</a>.
+<br />
+<SPAN class="fieldlabeltext">Associated Term: </SPAN>Spring 2027 
+<br />
+<SPAN class="fieldlabeltext">Registration Dates: </SPAN>Sep 23, 2026 to May 26, 2027 
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Attributes: </SPAN>CalGETC 4: Social/Behavioral, CCSF 4: Social/Behavioral Sci 
+<br />
+<br />
+Chinatown/North Beach Campus
+<br />
+Online Hybrid Schedule Type
+<br />
+Lecture and/or Discussion Instructional Method
+<br />
+       3.000 Credits
+<br />
+<a href="/PROD/bwckschd.p_disp_syllabus?term_in=202730&amp;crn_in=35633">Syllabus Available</a>
+<br />
+<a href="/PROD/bwckctlg.p_display_courses?term_in=202730&amp;one_subj=ANTH&amp;sel_crse_strt=++3&amp;sel_crse_end=++3&amp;sel_subj=&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">View Catalog Entry</a>
+<br />
+<br />
+<table  CLASS="datadisplaytable" SUMMARY="This table lists the scheduled meeting times and assigned instructors for this class.."><caption class="captiontext">Scheduled Meeting Times</caption>
+<tr>
+<th CLASS="ddheader" scope="col" >Type</th>
+<th CLASS="ddheader" scope="col" >Time</th>
+<th CLASS="ddheader" scope="col" >Days</th>
+<th CLASS="ddheader" scope="col" >Where</th>
+<th CLASS="ddheader" scope="col" >Date Range</th>
+<th CLASS="ddheader" scope="col" >Schedule Type</th>
+<th CLASS="ddheader" scope="col" >Instructors</th>
+</tr>
+<tr>
+<td CLASS="dddefault">Class (CLAS)</td>
+<td CLASS="dddefault">5:10 PM - 7:25 PM</td>
+<td CLASS="dddefault">M</td>
+<td CLASS="dddefault">Chinatown/North Beach Center 605</td>
+<td CLASS="dddefault">Feb 22, 2027 - May 26, 2027</td>
+<td CLASS="dddefault">Lecture</td>
+<td CLASS="dddefault">Ramsey M  Ismail (<ABBR title= "Primary">P</ABBR>)<a href="mailto:rismail@ccsf.edu"    target="Ramsey M. Ismail" ><img src="/wtlgifs/web_email.gif" CLASS="headerImg" TITLE=""  NAME="web_email" HSPACE=0 VSPACE=0 BORDER=0 HEIGHT=32 WIDTH=32 /></a></td>
+</tr>
+<tr>
+<td CLASS="dddefault">To Be Arranged (TBA)</td>
+<td CLASS="dddefault"><ABBR title = "To Be Announced">TBA</ABBR></td>
+<td CLASS="dddefault">&nbsp;</td>
+<td CLASS="dddefault"><ABBR title = "To Be Announced">TBA</ABBR></td>
+<td CLASS="dddefault">Feb 22, 2027 - May 26, 2027</td>
+<td CLASS="dddefault">Online Learning</td>
+<td CLASS="dddefault"><ABBR title = "To Be Announced">TBA</ABBR></td>
+</tr>
+</table>
+<br />
+<br />
+</TD>
+</tr>
+<tr>
+<th CLASS="ddtitle" scope="colgroup" ><a href="/PROD/bwckschd.p_disp_detail_sched?term_in=202730&amp;crn_in=30285">Financial Accounting - 30285 - ACCT   1 - 931</a></th>
+</tr>
+<tr>
+<TD CLASS="dddefault">
+This class has no scheduled meetings and requires the use of Canvas. All coursework is completed on Canvas using an internet enabled device. This class is part of <a href="https://ccsf.edu/cityonline">CityOnline</a> and is 16 weeks. For course details, students must check the <a href="https://sites.google.com/a/mail.ccsf.edu/pebble-carballo">instructor's website</a>.
+<br />
+<SPAN class="fieldlabeltext">Associated Term: </SPAN>Spring 2027 
+<br />
+<SPAN class="fieldlabeltext">Registration Dates: </SPAN>Sep 23, 2026 to May 23, 2027 
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<br />
+Online Campus
+<br />
+Online Learning Schedule Type
+<br />
+Dist. Ed - Online Instructional Method
+<br />
+       5.000 Credits
+<br />
+<a href="/PROD/bwckschd.p_disp_syllabus?term_in=202730&amp;crn_in=30285">Syllabus Available</a>
+<br />
+<a href="/PROD/bwckctlg.p_display_courses?term_in=202730&amp;one_subj=ACCT&amp;sel_crse_strt=++1&amp;sel_crse_end=++1&amp;sel_subj=&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">View Catalog Entry</a>
+<br />
+<br />
+<table  CLASS="datadisplaytable" SUMMARY="This table lists the scheduled meeting times and assigned instructors for this class.."><caption class="captiontext">Scheduled Meeting Times</caption>
+<tr>
+<th CLASS="ddheader" scope="col" >Type</th>
+<th CLASS="ddheader" scope="col" >Time</th>
+<th CLASS="ddheader" scope="col" >Days</th>
+<th CLASS="ddheader" scope="col" >Where</th>
+<th CLASS="ddheader" scope="col" >Date Range</th>
+<th CLASS="ddheader" scope="col" >Schedule Type</th>
+<th CLASS="ddheader" scope="col" >Instructors</th>
+</tr>
+<tr>
+<td CLASS="dddefault">Class (CLAS)</td>
+<td CLASS="dddefault"><ABBR title = "To Be Announced">TBA</ABBR></td>
+<td CLASS="dddefault">&nbsp;</td>
+<td CLASS="dddefault"><ABBR title = "To Be Announced">TBA</ABBR></td>
+<td CLASS="dddefault">Feb 01, 2027 - May 26, 2027</td>
+<td CLASS="dddefault">Online Learning</td>
+<td CLASS="dddefault">Pebble S  Carballo (<ABBR title= "Primary">P</ABBR>)<a href="mailto:pcarball@ccsf.edu"    target="Pebble S. Carballo" ><img src="/wtlgifs/web_email.gif" CLASS="headerImg" TITLE=""  NAME="web_email" HSPACE=0 VSPACE=0 BORDER=0 HEIGHT=32 WIDTH=32 /></a></td>
+</tr>
+</table>
+<br />
+<br />
+</TD>
+</tr>
+<tr>
+<th CLASS="ddtitle" scope="colgroup" ><a href="/PROD/bwckschd.p_disp_detail_sched?term_in=202730&amp;crn_in=30362">Introduction to Environmental Horticulture - 30362 - O H  50 - 501</a></th>
+</tr>
+<tr>
+<TD CLASS="dddefault">
+<SPAN class="fieldlabeltext">Associated Term: </SPAN>Spring 2027 
+<br />
+<SPAN class="fieldlabeltext">Registration Dates: </SPAN>Sep 23, 2026 to Nov 12, 2027 
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<br />
+Ocean Campus
+<br />
+Lecture/Lab Schedule Type
+<br />
+       3.000 Credits
+<br />
+<a href="/PROD/bwckschd.p_disp_syllabus?term_in=202730&amp;crn_in=30362">Syllabus Available</a>
+<br />
+<a href="/PROD/bwckctlg.p_display_courses?term_in=202730&amp;one_subj=O+H&amp;sel_crse_strt=+50&amp;sel_crse_end=+50&amp;sel_subj=&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">View Catalog Entry</a>
+<br />
+<br />
+<table  CLASS="datadisplaytable" SUMMARY="This table lists the scheduled meeting times and assigned instructors for this class.."><caption class="captiontext">Scheduled Meeting Times</caption>
+<tr>
+<th CLASS="ddheader" scope="col" >Type</th>
+<th CLASS="ddheader" scope="col" >Time</th>
+<th CLASS="ddheader" scope="col" >Days</th>
+<th CLASS="ddheader" scope="col" >Where</th>
+<th CLASS="ddheader" scope="col" >Date Range</th>
+<th CLASS="ddheader" scope="col" >Schedule Type</th>
+<th CLASS="ddheader" scope="col" >Instructors</th>
+</tr>
+<tr>
+<td CLASS="dddefault">Class (CLAS)</td>
+<td CLASS="dddefault">5:10 PM - 7:00 PM</td>
+<td CLASS="dddefault">W</td>
+<td CLASS="dddefault">Environmental Horti/Floristy 003</td>
+<td CLASS="dddefault">Jan 15, 2027 - May 26, 2027</td>
+<td CLASS="dddefault">Lecture</td>
+<td CLASS="dddefault">Thomas Y  Wang (<ABBR title= "Primary">P</ABBR>)</td>
+</tr>
+<tr>
+<td CLASS="dddefault">Lab (LAB)</td>
+<td CLASS="dddefault">7:10 PM - 10:00 PM</td>
+<td CLASS="dddefault">W</td>
+<td CLASS="dddefault">Environmental Horti/Floristy 003</td>
+<td CLASS="dddefault">Jan 15, 2027 - May 26, 2027</td>
+<td CLASS="dddefault">Lab .75</td>
+<td CLASS="dddefault">Thomas Y  Wang </td>
+</tr>
+</table>
+<br />
+<br />
+</TD>
+</tr>
+<tr>
+<th CLASS="ddtitle" scope="colgroup" ><a href="/PROD/bwckschd.p_disp_detail_sched?term_in=202730&amp;crn_in=32295">Financial Accounting - 32295 - ACCT   1 - 001</a></th>
+</tr>
+<tr>
+<TD CLASS="dddefault">
+<SPAN class="fieldlabeltext">Associated Term: </SPAN>Spring 2027 
+<br />
+<SPAN class="fieldlabeltext">Registration Dates: </SPAN>Sep 23, 2026 to Nov 12, 2027 
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<br />
+Ocean Campus
+<br />
+Lecture Schedule Type
+<br />
+       5.000 Credits
+<br />
+<a href="/PROD/bwckschd.p_disp_syllabus?term_in=202730&amp;crn_in=32295">Syllabus Available</a>
+<br />
+<a href="/PROD/bwckctlg.p_display_courses?term_in=202730&amp;one_subj=ACCT&amp;sel_crse_strt=++1&amp;sel_crse_end=++1&amp;sel_subj=&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">View Catalog Entry</a>
+<br />
+<br />
+<table  CLASS="datadisplaytable" SUMMARY="This table lists the scheduled meeting times and assigned instructors for this class.."><caption class="captiontext">Scheduled Meeting Times</caption>
+<tr>
+<th CLASS="ddheader" scope="col" >Type</th>
+<th CLASS="ddheader" scope="col" >Time</th>
+<th CLASS="ddheader" scope="col" >Days</th>
+<th CLASS="ddheader" scope="col" >Where</th>
+<th CLASS="ddheader" scope="col" >Date Range</th>
+<th CLASS="ddheader" scope="col" >Schedule Type</th>
+<th CLASS="ddheader" scope="col" >Instructors</th>
+</tr>
+<tr>
+<td CLASS="dddefault">Class (CLAS)</td>
+<td CLASS="dddefault">9:10 AM - 10:00 AM</td>
+<td CLASS="dddefault">MTWRF</td>
+<td CLASS="dddefault">Cloud Hall 229</td>
+<td CLASS="dddefault">Jan 15, 2027 - May 26, 2027</td>
+<td CLASS="dddefault">Lecture</td>
+<td CLASS="dddefault">Mario R  Yrun (<ABBR title= "Primary">P</ABBR>)<a href="mailto:myrun@mail.ccsf.edu"    target="Mario R. Yrun" ><img src="/wtlgifs/web_email.gif" CLASS="headerImg" TITLE=""  NAME="web_email" HSPACE=0 VSPACE=0 BORDER=0 HEIGHT=32 WIDTH=32 /></a></td>
+</tr>
+</table>
+<br />
+<br />
+</TD>
+</tr>
+<tr>
+<th 

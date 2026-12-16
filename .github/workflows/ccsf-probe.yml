@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
+          set +e
           mkdir -p out && cd out
           UA="ClassPlannerV1 (student project; github.com/Loki200123/ClassPlannerV1)"
           get() { echo "== $1" >> summary.txt; curl -sSL -A "$UA" -m 30 -o "$2" -w "status %{http_code} final %{url_effective} type %{content_type}\n" "$1" >> summary.txt 2>&1 || echo FAILED >> summary.txt; sleep 2; }
@@ -19,7 +20,7 @@ jobs:
           for f in reg.html classes.html potter.html; do echo "-- links in $f" >> summary.txt; grep -oiE 'href="[^"]*"' $f | grep -iE 'ssb|banner|search|schedul|class|prod|course|spring|2027' | sort -u | head -60 >> summary.txt; done
           for h in banner.ccsf.edu ssb.ccsf.edu ssbprod.ccsf.edu ssb-prod.ccsf.edu reg.ccsf.edu prodssb.ccsf.edu bannerssb.ccsf.edu selfservice.ccsf.edu; do
             get "https://$h/StudentRegistrationSsb/ssb/classSearch/getTerms?searchTerm=&offset=1&max=10" "terms-$h.json"
-            head -c 300 "terms-$h.json" >> summary.txt; echo >> summary.txt
+            head -c 300 "terms-$h.json" >> summary.txt 2>/dev/null; echo >> summary.txt
           done
           cat summary.txt
       - run: |

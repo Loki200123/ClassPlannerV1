@@ -338,3 +338,11 @@ select, input[type='time'] {
   .section { grid-template-columns: minmax(0, 1fr); }
   .section-meta { justify-items: start; text-align: left; grid-auto-flow: column; justify-content: start; gap: 12px; }
 }
+
+/* prerequisites */
+.prereq-note { color: var(--warn); margin: 4px 0 6px; }
+.later { margin-top: 28px; }
+.later h4 { margin: 0 0 2px; }
+.later-list { list-style: none; padding: 0; margin: 10px 0 0; }
+.later-list li { padding: 10px 0; border-top: 1px solid var(--rule); line-height: 1.45; }
+.later-list .course-code { font-size: 1rem; margin-right: 4px; }

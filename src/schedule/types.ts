@@ -1,3 +1,4 @@
+import type { Prereq } from '../model/prereq';
 import type { Season, Section } from '../model/types';
 
 /** One imported term for one college (what the website downloads). */
@@ -7,6 +8,9 @@ export interface ScheduleFile {
   term: ScheduleTerm;
   fetchedAt: string;
   sections: Section[];
+  /** Prerequisites by course code (null = none listed). Missing on older files. */
+  prereqs?: Record<string, Prereq | null>;
+  prereqsFetchedAt?: string;
 }
 
 export interface ScheduleTerm {

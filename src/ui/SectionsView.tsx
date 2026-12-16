@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import type { Availability, Section } from '../model/types';
+import { checkPrereq, checkTermPlan, type Prereq } from '../model/prereq';
 import type { PlanResult } from '../planner/plan';
 import { loadScheduleFile, loadScheduleIndex } from '../schedule/load';
 import { rankChoiceOptions, sectionsFor, type CourseSections } from '../schedule/match';
@@ -16,6 +17,8 @@ interface Props {
   defaultTerm: string;
   plan: PlanResult;
   availability: Availability;
+  /** Courses passed or in progress (from DegreeWorks). */
+  done: string[];
 }
 
 const DAY_ORDER = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -95,12 +98,15 @@ function SectionRow({ s, termStart, termEnd }: { s: Section; termStart?: string;
 function CourseBlock({
   c,
   countsFor,
+  note,
   term,
   termStart,
   termEnd,
 }: {
   c: CourseSections;
   countsFor?: number;
+  /** prerequisite we can't check (placement etc.) */
+  note?: string;
   term: string;
   termStart?: string;
   termEnd?: string;
@@ -115,6 +121,7 @@ function CourseBlock({
         {c.title && <span className="muted">{c.title}</span>}
         {countsFor && countsFor > 1 ? <mark className="counts">counts {countsFor} times</mark> : null}
       </div>
+      {note && <p className="prereq-note small">Needs {note}. Make sure you have this before you register.</p>}
       {total === 0 ? (
         <p className="muted small">Not offered in {term}.</p>
       ) : c.fits.length === 0 ? (
@@ -152,7 +159,7 @@ function CourseBlock({
   );
 }
 
-export function SectionsView({ collegeId, collegeName, defaultTerm, plan, availability }: Props) {
+export function SectionsView({ collegeId, collegeName, defaultTerm, plan, availability, done }: Props) {
   const [index, setIndex] = useState<ScheduleIndex | null>(null);
   const [termFile, setTermFile] = useState<string | null>(null);
   const [data, setData] = useState<ScheduleFile | null>(null);
@@ -183,20 +190,40 @@ export function SectionsView({ collegeId, collegeName, defaultTerm, plan, availa
     const all = data.sections;
     const termStart = all.reduce<string | undefined>((m, s) => (s.startDate && (!m || s.startDate < m) ? s.startDate : m), undefined);
     const termEnd = all.reduce<string | undefined>((m, s) => (s.endDate && (!m || s.endDate > m) ? s.endDate : m), undefined);
+    // prerequisites: a class whose prerequisite isn't done (or is in this same plan) waits for a later term
+    const prereqs = Object.fromEntries(Object.entries(data.prereqs ?? {}).filter(([, p]) => p)) as Record<string, Prereq>;
+    const doneSet = new Set(done);
+    const status = checkTermPlan(
+      plan.recommended.map((r) => r.code),
+      prereqs,
+      doneSet,
+    );
+    const staying = new Set([...status].filter(([, st]) => st.verdict !== 'no').map(([c]) => c));
     return {
       termStart,
       termEnd,
-      courses: plan.recommended.map((r) => ({ countsFor: r.countsFor.length, ...sectionsFor(r.code, all, availability) })),
-      choices: plan.choices.map((ch) => ({
-        label: ch.label,
-        options: rankChoiceOptions(
-          ch.options.filter((b) => b.length === 1).map((b) => b[0]),
-          all,
-          availability,
-        ),
-      })),
+      hasPrereqs: data.prereqs !== undefined,
+      courses: plan.recommended
+        .filter((r) => staying.has(r.code))
+        .map((r) => ({
+          countsFor: r.countsFor.length,
+          note: status.get(r.code)?.verdict === 'maybe' ? status.get(r.code)!.needs : undefined,
+          ...sectionsFor(r.code, all, availability),
+        })),
+      later: plan.recommended
+        .filter((r) => !staying.has(r.code))
+        .map((r) => ({ code: r.code, ...status.get(r.code)! })),
+      choices: plan.choices.map((ch) => {
+        const codes = ch.options.filter((b) => b.length === 1).map((b) => b[0]);
+        const ready = codes.filter((c) => !prereqs[c] || checkPrereq(prereqs[c], doneSet, staying) !== 'no');
+        return {
+          label: ch.label,
+          notReady: codes.length - ready.length,
+          options: rankChoiceOptions(ready, all, availability),
+        };
+      }),
     };
-  }, [data, plan, availability]);
+  }, [data, plan, availability, done]);
 
   if (error) return <p className="error">{error}</p>;
   if (index && terms.length === 0) {
@@ -248,6 +275,7 @@ export function SectionsView({ collegeId, collegeName, defaultTerm, plan, availa
                   key={c.code}
                   c={c}
                   countsFor={c.countsFor}
+                  note={c.note}
                   term={chosen.label}
                   termStart={result.termStart}
                   termEnd={result.termEnd}
@@ -259,6 +287,12 @@ export function SectionsView({ collegeId, collegeName, defaultTerm, plan, availa
           {result.choices.map((ch) => (
             <div key={ch.label} className="choice-sections">
               <h4>{friendlyLabel(ch.label)}: options that fit</h4>
+              {ch.notReady > 0 && (
+                <p className="muted small">
+                  {ch.notReady} other option{ch.notReady === 1 ? '' : 's'} need{ch.notReady === 1 ? 's' : ''} a class you
+                  haven’t taken yet, so {ch.notReady === 1 ? 'it’s' : 'they’re'} not shown.
+                </p>
+              )}
               {ch.options.length === 0 ? (
                 <p className="muted small">None of the options have a section that fits your free time in {chosen.label}.</p>
               ) : (
@@ -271,9 +305,32 @@ export function SectionsView({ collegeId, collegeName, defaultTerm, plan, availa
             </div>
           ))}
 
+          {result.later.length > 0 && (
+            <div className="later">
+              <h4>Take these in a later term</h4>
+              <p className="muted small">They need another class first.</p>
+              <ul className="later-list">
+                {result.later.map((l) => (
+                  <li key={l.code}>
+                    <span className="course-code">{l.code}</span>{' '}
+                    {l.waitingOn.length > 0 ? (
+                      <>
+                        needs {l.waitingOn.join(' and ')} first, which {l.waitingOn.length === 1 ? 'is' : 'are'} in this
+                        plan. Take {l.code} the term after.
+                      </>
+                    ) : (
+                      <>needs {l.needs} first.</>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <p className="muted small">
-            Some classes need another one first (for example PHYS 4B after PHYS 4A). Check prerequisites in the
-            catalog before you register.
+            {result.hasPrereqs
+              ? 'Prerequisites are checked against the classes on your DegreeWorks audit, including ones you’re taking now. Placement results aren’t on the audit, so check those yourself.'
+              : 'Some classes need another one first (for example PHYS 4B after PHYS 4A). Check prerequisites in the catalog before you register.'}
           </p>
         </>
       )}

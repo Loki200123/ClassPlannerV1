@@ -12,6 +12,8 @@ export const CCSF_BANNER = 'https://ords.ccsf.edu:8100/PROD';
  */
 export const CCSF_TO_CCN: Record<string, string> = {
   'COMM 1A': 'COMM C1000',
+  'CMST 1A': 'COMM C1000',
+  'MATH 80': 'STAT C1000',
   'ENGL 1A': 'ENGL C1000',
   'ENGL 1C': 'ENGL C1001',
   'ENGL 1B': 'ENGL C1003',
@@ -159,6 +161,21 @@ export function parseCcsfSections(html: string, termId: string, now: string): Se
       seen.add(s.crn);
       out.push(s);
     }
+  }
+  return out;
+}
+
+/** Course code -> Banner's own subject and number (for catalog lookups), from the "Sections Found" page. */
+export function ccsfCourseKeys(html: string): Map<string, { subject: string; number: string }> {
+  const out = new Map<string, { subject: string; number: string }>();
+  for (const block of html.split(/CLASS="ddtitle"/i).slice(1)) {
+    const head = block.match(/<a[^>]*>([^<]*)<\/a>/);
+    const h = head && decode(head[1]).match(/^(.*) - (\d{5}) - ([A-Z][A-Z ]*?)\s+(\S+) - (\S+)$/);
+    if (!h) continue;
+    const n = normalizeCcsfCode(h[4], h[3].replace(/ /g, '_'));
+    if (!n) continue;
+    const code = CCSF_TO_CCN[n.code] ?? n.code;
+    if (!out.has(code)) out.set(code, { subject: h[3], number: h[4] });
   }
   return out;
 }

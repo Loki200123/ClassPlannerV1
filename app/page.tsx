@@ -82,6 +82,10 @@ export default function Home() {
     if (!ready) return null;
     return buildPlan(state.audit ?? NO_AUDIT, state.goal === 'transfer' ? agreements : []);
   }, [ready, state.audit, state.goal, agreements]);
+  const doneCourses = useMemo(
+    () => (state.audit?.courses ?? []).filter((c) => c.status === 'completed' || c.status === 'in_progress').map((c) => c.code),
+    [state.audit],
+  );
   const availability = useMemo<Availability>(
     () => ({
       userId: 'local',
@@ -262,6 +266,7 @@ export default function Home() {
                       defaultTerm={term}
                       plan={fullPlan}
                       availability={availability}
+                      done={doneCourses}
                     />
                   )}
                 </>

@@ -3,7 +3,7 @@
 // Runs on GitHub Actions (see .github/workflows/import-schedule.yml). <out-dir> starts as a copy of the
 // current schedule-data branch, so a college whose import fails keeps its previous data. Exits with an
 // error if any college failed or came back empty, so GitHub emails the repo owner.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   FHDA_BANNER,
@@ -12,7 +12,10 @@ import {
   type BannerSection,
   type BannerTerm,
 } from '../src/adapters/fhda/banner';
-import { CCSF_BANNER, parseCcsfSeats, parseCcsfSections, parseCcsfTermOption } from '../src/adapters/ccsf/schedule';
+import { CCSF_BANNER, ccsfCourseKeys, parseCcsfSeats, parseCcsfSections, parseCcsfTermOption } from '../src/adapters/ccsf/schedule';
+import { ccsfCatalogUrl, parseCcsfPrereqs } from '../src/adapters/ccsf/prereq';
+import { fhdaConcurrentCodes, parseFhdaPrereqs } from '../src/adapters/fhda/prereq';
+import type { Prereq } from '../src/model/prereq';
 import type { Section } from '../src/model/types';
 import type { ScheduleFile, ScheduleIndex, ScheduleTerm } from '../src/schedule/types';
 
@@ -61,6 +64,12 @@ interface Imported {
   term: ScheduleTerm;
   sections: Section[];
 }
+
+type PrereqMap = Record<string, Prereq | null>;
+/** Downloads prerequisites for the given course codes (skipping ones in `known`). */
+type PrereqFetcher = (results: Imported[], todo: string[]) => Promise<PrereqMap>;
+
+let ccsfKeys = new Map<string, { subject: string; number: string; term: string }>();
 
 // ---------- De Anza (Banner 9 JSON) ----------
 
@@ -157,6 +166,7 @@ async function importCcsf(): Promise<Imported[]> {
     ];
     const listHtml = await client.text('/bwckschd.p_get_crse_unsec', form(fields));
     const sections = parseCcsfSections(listHtml, termId, now);
+    for (const [code, k] of ccsfCourseKeys(listHtml)) if (!ccsfKeys.has(code)) ccsfKeys.set(code, { ...k, term: term.code });
     console.log(`  CCSF ${term.label}: ${sections.length} sections; fetching seats one at a time…`);
 
     // seats are only on each section's detail page: one request at a time, with a pause
@@ -180,9 +190,87 @@ async function importCcsf(): Promise<Imported[]> {
   return out;
 }
 
+// ---------- prerequisites ----------
+
+async function deAnzaPrereqs(results: Imported[], todo: string[]): Promise<PrereqMap> {
+  const out: PrereqMap = {};
+  // one section per course, from the nearest term that has it
+  const byTerm = new Map<string, Map<string, string>>();
+  const want = new Set(todo);
+  for (const { term, sections } of [...results].sort((a, b) => a.term.code.localeCompare(b.term.code))) {
+    for (const s of sections) {
+      if (!want.has(s.courseCode)) continue;
+      want.delete(s.courseCode);
+      if (!byTerm.has(term.code)) byTerm.set(term.code, new Map());
+      byTerm.get(term.code)!.set(s.courseCode, s.crn);
+    }
+  }
+  for (const [termCode, courses] of byTerm) {
+    const client = new Client(FHDA_BANNER);
+    await client.text('/term/search?mode=search', form([['term', termCode], ['studyPath', ''], ['studyPathText', ''], ['startDatepicker', ''], ['endDatepicker', '']]));
+    let n = 0;
+    for (const [code, crn] of courses) {
+      try {
+        const body = form([['term', termCode], ['courseReferenceNumber', crn]]);
+        const table = await client.text('/searchResults/getSectionPrerequisites', body);
+        let concurrent = new Set<string>();
+        if (/<tbody>/i.test(table)) {
+          await sleep(300);
+          concurrent = fhdaConcurrentCodes(await client.text('/searchResults/getCourseDescription', form([['term', termCode], ['courseReferenceNumber', crn]])));
+        }
+        out[code] = parseFhdaPrereqs(table, concurrent);
+      } catch (e) {
+        console.warn(`    prerequisites for ${code} failed:`, (e as Error).message);
+      }
+      if (++n % 200 === 0) console.log(`    prerequisites ${n}/${courses.size}`);
+      await sleep(300);
+    }
+  }
+  return out;
+}
+
+async function ccsfPrereqs(_results: Imported[], todo: string[]): Promise<PrereqMap> {
+  const out: PrereqMap = {};
+  const client = new Client('');
+  let n = 0;
+  for (const code of todo) {
+    const k = ccsfKeys.get(code);
+    if (!k) continue;
+    try {
+      const page = await client.text(ccsfCatalogUrl(CCSF_BANNER, k.term, k.subject, k.number));
+      if (/Detailed Course Information/i.test(page) && !/No course to display/i.test(page)) out[code] = parseCcsfPrereqs(page);
+    } catch (e) {
+      console.warn(`    prerequisites for ${code} failed:`, (e as Error).message);
+    }
+    if (++n % 200 === 0) console.log(`    prerequisites ${n}/${todo.length}`);
+    await sleep(400);
+  }
+  return out;
+}
+
+const PREREQ_MAX_AGE_MS = 7 * 24 * 3600 * 1000; // prerequisites change rarely: re-download weekly
+
+/** Prerequisites saved by an earlier run (if fresh enough), so only new courses are looked up. */
+function savedPrereqs(outDir: string, collegeId: string): { map: PrereqMap; fetchedAt: string } | null {
+  const dir = join(outDir, collegeId);
+  if (!existsSync(dir)) return null;
+  let best: { map: PrereqMap; fetchedAt: string } | null = null;
+  for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    try {
+      const file = JSON.parse(readFileSync(join(dir, f), 'utf8')) as ScheduleFile;
+      if (file.prereqs && file.prereqsFetchedAt && (!best || file.prereqsFetchedAt > best.fetchedAt))
+        best = { map: file.prereqs, fetchedAt: file.prereqsFetchedAt };
+    } catch {
+      /* ignore a broken old file */
+    }
+  }
+  return best && Date.now() - Date.parse(best.fetchedAt) < PREREQ_MAX_AGE_MS ? best : null;
+}
+
 // ---------- main ----------
 
 const IMPORTERS: Record<string, () => Promise<Imported[]>> = { deanza: importDeAnza, ccsf: importCcsf };
+const PREREQS: Record<string, PrereqFetcher> = { deanza: deAnzaPrereqs, ccsf: ccsfPrereqs };
 
 async function main() {
   const outDir = process.argv[2] ?? 'schedule-out';
@@ -200,9 +288,26 @@ async function main() {
       const results = await IMPORTERS[collegeId]();
       if (results.some((r) => r.sections.length === 0)) throw new Error(`${collegeId}: a term came back empty — the site may have changed.`);
       const fetchedAt = new Date().toISOString();
+
+      // prerequisites: keep last week's, look up only courses we haven't seen
+      const saved = savedPrereqs(outDir, collegeId);
+      const allCodes = [...new Set(results.flatMap((r) => r.sections.map((s) => s.courseCode)))];
+      const todo = allCodes.filter((c) => !saved || !(c in saved.map));
+      console.log(`  prerequisites: ${allCodes.length - todo.length} saved, looking up ${todo.length}`);
+      let prereqs: PrereqMap = {};
+      try {
+        prereqs = { ...(saved?.map ?? {}), ...(await PREREQS[collegeId](results, todo)) };
+      } catch (e) {
+        console.error('  prerequisites failed (class times still saved):', e);
+        prereqs = saved?.map ?? {};
+      }
+      const prereqsFetchedAt = saved && todo.length < allCodes.length ? saved.fetchedAt : fetchedAt;
+
       index.terms = index.terms.filter((t) => t.collegeId !== collegeId); // replace this college's terms
       for (const { term, sections } of results) {
-        const file: ScheduleFile = { version: 1, collegeId, term, fetchedAt, sections };
+        const codes = new Set(sections.map((s) => s.courseCode));
+        const termPrereqs = Object.fromEntries(Object.entries(prereqs).filter(([c]) => codes.has(c)));
+        const file: ScheduleFile = { version: 1, collegeId, term, fetchedAt, sections, prereqs: termPrereqs, prereqsFetchedAt };
         const rel = `${collegeId}/${term.code}.json`;
         mkdirSync(join(outDir, collegeId), { recursive: true });
         writeFileSync(join(outDir, rel), JSON.stringify(file));

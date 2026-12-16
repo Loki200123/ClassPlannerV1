@@ -89,3 +89,14 @@ test('De Anza description: placement exam becomes an alternative', async () => {
   // PHYS 4B's real description has no alternative
   assert.equal(fhdaDescriptionHints(read('fhda/fixtures/desc-phys4b.html')).alternatives.size, 0);
 });
+
+test('"or equivalent" does not soften; internal test codes read as a placement result', () => {
+  const p: Prereq = { kind: 'any', items: [c('MATH 1C'), { kind: 'other', text: 'Equivalent' }, c('MATH 1CH')] };
+  assert.equal(checkPrereq(p, new Set()), 'no');
+  assert.equal(describeMissing(p, new Set()), 'MATH 1C or MATH 1CH');
+  const q: Prereq = {
+    kind: 'any',
+    items: [c('ESL 272'), { kind: 'other', text: 'RRRR code for Math (score 25)' }, { kind: 'other', text: 'QQQ1 control for Writing (score 15)' }],
+  };
+  assert.equal(describeMissing(q, new Set()), 'ESL 272 or a placement result');
+});

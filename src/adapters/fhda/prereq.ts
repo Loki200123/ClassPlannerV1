@@ -23,7 +23,7 @@ export interface FhdaDescriptionHints {
   alternatives: Map<string, string>;
 }
 
-const ALT_RE = /placement|exam\b|test\b|equivalen|consent|permission|assessment/i;
+const ALT_RE = /placement|exam\b|test\b|consent|permission|assessment/i; // not "or equivalent": that's a course on the audit
 
 /** Reads the "Prerequisite:" part of the course description for what the table can't say. */
 export function fhdaDescriptionHints(descriptionHtml: string): FhdaDescriptionHints {

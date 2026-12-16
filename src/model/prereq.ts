@@ -94,6 +94,14 @@ export function prereqCourses(p: Prereq, firstOnly = false): CourseCode[] {
 
 export type Verdict = 'yes' | 'no' | 'maybe';
 
+/** "or equivalent" = the same class taken elsewhere, which DegreeWorks already shows as a course. */
+const isEquivalent = (p: Prereq) => p.kind === 'other' && /^equivalent/i.test(p.text);
+
+/** Banner's internal test codes ("RRRR code for Math (score 25)") -> plain words. */
+export function otherLabel(text: string): string {
+  return /code for|control for|BSTEM|CH\d+\/|^Completed /i.test(text) ? 'a placement result' : text;
+}
+
 /**
  * yes = met; no = a course is missing; maybe = met only through a placement/test we can't see.
  * `done` = passed or in progress now (colleges let you register while the prerequisite is in progress).
@@ -104,7 +112,7 @@ export function checkPrereq(p: Prereq, done: ReadonlySet<CourseCode>, sameTerm: 
     case 'course':
       return done.has(p.code) || (p.concurrent && sameTerm.has(p.code)) ? 'yes' : 'no';
     case 'other':
-      return 'maybe';
+      return isEquivalent(p) ? 'no' : 'maybe';
     case 'all': {
       const v = p.items.map((x) => checkPrereq(x, done, sameTerm));
       return v.includes('no') ? 'no' : v.includes('maybe') ? 'maybe' : 'yes';
@@ -120,11 +128,14 @@ export function checkPrereq(p: Prereq, done: ReadonlySet<CourseCode>, sameTerm: 
 export function describeMissing(p: Prereq, done: ReadonlySet<CourseCode>, sameTerm: ReadonlySet<CourseCode> = new Set()): string {
   const words = (x: Prereq, nested: boolean): string => {
     if (x.kind === 'course') return x.concurrent ? `${x.code} (before or in the same term)` : x.code;
-    if (x.kind === 'other') return x.text;
-    const parts =
-      x.kind === 'all'
-        ? x.items.filter((i) => checkPrereq(i, done, sameTerm) !== 'yes').map((i) => words(i, true))
-        : x.items.map((i) => words(i, true));
+    if (x.kind === 'other') return otherLabel(x.text);
+    const parts = [
+      ...new Set(
+        x.kind === 'all'
+          ? x.items.filter((i) => checkPrereq(i, done, sameTerm) !== 'yes').map((i) => words(i, true))
+          : x.items.filter((i) => !isEquivalent(i)).map((i) => words(i, true)),
+      ),
+    ];
     const s = parts.join(x.kind === 'all' ? ' and ' : ' or ');
     return nested && parts.length > 1 ? `(${s})` : s;
   };

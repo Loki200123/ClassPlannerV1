@@ -6,11 +6,26 @@ import { buildPrereq, type Prereq, type PrereqToken } from '../../model/prereq';
 import { normalizeCcsfCode } from './degreeworks';
 import { CCSF_TO_CCN } from './schedule';
 
-/** Banner 8's catalog number is padded to 4 characters ("4B" -> "  4B"). */
-export const ccsfCatalogNumber = (number: string) => number.padStart(4, ' ');
+/** A subject's catalog list (links to every course with Banner's exact, oddly padded number). */
+export const ccsfSubjectCatalogUrl = (base: string, term: string, subject: string) =>
+  `${base}/bwckctlg.p_display_courses?term_in=${term}&one_subj=${encodeURIComponent(subject)}&sel_crse_strt=&sel_crse_end=&sel_subj=&sel_levl=&sel_schd=&sel_coll=&sel_divs=&sel_dept=&sel_attr=`;
 
-export const ccsfCatalogUrl = (base: string, term: string, subject: string, number: string) =>
-  `${base}/bwckctlg.p_disp_course_detail?cat_term_in=${term}&subj_code_in=${encodeURIComponent(subject)}&crse_numb_in=${encodeURIComponent(ccsfCatalogNumber(number))}`;
+/** Catalog list page -> course code -> detail page path (e.g. "PHYC 4B" -> "/PROD/bwckctlg.p_disp_course_detail?...crse_numb_in=++4B"). */
+export function ccsfCatalogLinks(html: string): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const m of html.matchAll(/href="([^"]*p_disp_course_detail\?[^"]*)"/gi)) {
+    const href = m[1].replace(/&amp;/g, '&');
+    const q = new URLSearchParams(href.split('?')[1]);
+    const subj = q.get('subj_code_in');
+    const num = q.get('crse_numb_in');
+    if (!subj || !num) continue;
+    const n = normalizeCcsfCode(num.trim(), subj.trim().replace(/ /g, '_'));
+    if (!n) continue;
+    const code = CCSF_TO_CCN[n.code] ?? n.code;
+    if (!out.has(code)) out.set(code, href.replace(/^\/PROD/, ''));
+  }
+  return out;
+}
 
 const decode = (s: string) =>
   s
@@ -29,6 +44,8 @@ function item(raw: string): Prereq | null {
     .replace(/\s+/g, ' ')
     .trim();
   if (!s) return null;
+  // department overrides / waivers are staff approvals, not something to plan around
+  if (/override|waiver|modified pl|approval/i.test(s)) return null;
   const m = s.match(/level\s+([A-Z][A-Z ]*?)\s+([A-Z]?\d+[A-Z]*)\s+Minimum Grade/);
   if (m) {
     const n = normalizeCcsfCode(m[2], m[1].replace(/ /g, '_'));
@@ -37,7 +54,7 @@ function item(raw: string): Prereq | null {
       return { kind: 'course', code, ...(concurrent && { concurrent: true as const }) };
     }
   }
-  return { kind: 'other', text: s.replace(/^Credit Classes level\s+/i, '').replace(/\s+-$/, '').replace(/-$/, '') };
+  return { kind: 'other', text: s.replace(/^Credit Classes level\s+/i, '').replace(/[\s-]+$/, '') };
 }
 
 /** The course's catalog detail page -> tree (null when it lists no prerequisites). */

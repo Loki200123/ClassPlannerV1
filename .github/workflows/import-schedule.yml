@@ -13,6 +13,9 @@ on:
       - scripts/import-schedule.ts
       - src/adapters/fhda/banner.ts
       - src/adapters/ccsf/schedule.ts
+      - src/adapters/ccsf/prereq.ts
+      - src/adapters/fhda/prereq.ts
+      - src/model/prereq.ts
       - .github/workflows/import-schedule.yml
 permissions:
   contents: write

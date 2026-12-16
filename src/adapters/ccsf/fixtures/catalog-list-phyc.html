@@ -1,0 +1,655 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/transitional.dtd">
+<HTML lang="en">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="Pragma" name="Cache-Control" content="no-cache">
+<meta http-equiv="Cache-Control" name="Cache-Control" content="no-cache">
+<LINK REL="stylesheet" HREF="/css/web_defaultapp.css" TYPE="text/css">
+<LINK REL="stylesheet" HREF="/css/web_defaultprint.css" TYPE="text/css" media="print">
+<link rel="stylesheet" type="text/css" href="/css/app-overrides.css">
+<link rel="stylesheet" type="text/css" href="/css/common-platform.css">
+<link rel="stylesheet" type="text/css" href="/css/common-controls.css">
+<LINK REL="stylesheet" type="text/css" href="/css/jquery/jquery.autocomplete.css">
+<LINK REL="stylesheet" type="text/css" href="/css/cascade.css">
+<!--[if IE 6]><link href="/css/ie6.css" rel="stylesheet" type="text/css"><![endif]-->
+<!--[if IE 7]><link href="/css/ie7.css" rel="stylesheet" type="text/css"><![endif]-->
+<!--[if IE 8]><link href="/css/ie8.css" rel="stylesheet" type="text/css"><![endif]-->
+<LINK REL="stylesheet" type="text/css" href="/css/cascade-print.css" media="print">
+<script type="text/javascript" src="/js/jquery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.includeMany-1.2.0.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.history.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery-ui-personalized-1.5.3.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.colorpicker.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.autocomplete.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.form.js"></script>
+<script type="text/javascript" src="/js/jquery/json2xml.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.jsonp-2.1.3.min.js"></script>
+<script type="text/javascript" src="/js/serviceProperties.js"></script>
+<script type="text/javascript" src="/js/common-controls-min.js"></script>
+<script type="text/javascript" src="/js/common-integrate-min.js"></script>
+<script type="text/javascript" src="/js/common-navigation-min.js"></script>
+<script type="text/javascript" src="/js/common-platform-min.js"></script>
+<script type="text/javascript" src="/js/cascade-utils-min.js"></script>
+<script type="text/javascript" src="/js/cascade-controls-min.js"></script>
+<script type="text/javascript" src="/js/udcxml-service-min.js"></script>
+<script type="text/javascript" src="/js/cascade-parser-min.js"></script>
+<script type="text/javascript" src="/js/cascade-ext-min.js"></script>
+<title>Catalog Entries</title>
+<meta http-equiv="Content-Script-Type" name="Default_Script_Language" content="text/javascript">
+<SCRIPT LANGUAGE="JavaScript" TYPE="text/javascript">
+<!-- Hide JavaScript from older browsers 
+window.onunload = function() {submitcount=0;}
+var submitcount=0;
+function checkSubmit() {
+if (submitcount == 0)
+   {
+   submitcount++;
+   return true;
+   }
+else
+   {
+alert("Your changes have already been submitted.");
+   return false;
+   }
+}
+//  End script hiding -->
+</SCRIPT>
+<SCRIPT LANGUAGE="JavaScript" TYPE="text/javascript">
+<!-- Hide JavaScript from older browsers 
+//  Function to open a window
+function windowOpen(window_url) {
+   helpWin = window.open(window_url,'','toolbar=yes,status=no,scrollbars=yes,menubar=yes,resizable=yes,directories=no,location=no,width=350,height=400');
+   if (document.images) { 
+       if (helpWin) helpWin.focus()
+   }
+}
+//  End script hiding -->
+</SCRIPT>
+<SCRIPT LANGUAGE="JavaScript" TYPE="text/javascript">
+<!-- Hide JavaScript from older browsers 
+var level_depth = "0";
+var userDetails = "";
+var wcMessage = "";
+var locale_val = "AMERICAN_AMERICA";
+var locale_lang = "en_US";
+var help_width= "450";
+var help_height = "500";
+//  End script hiding -->
+</SCRIPT>
+</head>
+<body>
+<div class="headerwrapperdiv">
+<div class="pageheaderdiv1">
+<a href="#main_content" onMouseover="window.status='Go to Main Content'; return true" onMouseout="window.status=''; return true" OnFocus="window.status='Go to Main Content'; return true" onBlur="window.status=''; return true" class="skiplinks">Go to Main Content</a>
+<h1>City College of San Francisco (PROD)</h1></DIV><div class="headerlinksdiv">
+</DIV>
+<table  CLASS="plaintable" SUMMARY="This table displays Menu Items and Banner Search textbox."
+         WIDTH="100%">
+<tr>
+<TD CLASS="pldefault">
+<div class="headerlinksdiv2">
+&nbsp;
+</div>
+</TD>
+<TD CLASS="pldefault"><p class="rightaligntext" /p>
+<SPAN class="pageheaderlinks">
+<a href="/wtlhelp/twbhhelp.htm" accesskey="H" onClick="popup = window.open('/wtlhelp/twbhhelp.htm', 'PopupPage','height=500,width=450,scrollbars=yes,resizable=yes'); return false" target="_blank" onMouseOver="window.status='';  return true" onMouseOut="window.status=''; return true"onFocus="window.status='';  return true" onBlur="window.status=''; return true"  class="submenulinktext2">HELP</a>
+|
+<a href="twbkwbis.P_Logout" accesskey="3" class="submenulinktext2">EXIT</a>
+</span>
+</TD>
+</tr>
+</table>
+</DIV>
+<div class="pagetitlediv">
+<table  CLASS="plaintable" SUMMARY="This table displays title and static header displays."
+   WIDTH="100%">
+<tr>
+<TD CLASS="pldefault">
+<h2>Catalog Entries</h2>
+</TD>
+<TD CLASS="pldefault">
+&nbsp;
+</TD>
+<TD CLASS="pldefault"><p class="rightaligntext" /p>
+<div class="staticheaders">
+Spring 2027<br>
+Dec 15, 2026<br>
+</div>
+</TD>
+</tr>
+<tr>
+<TD class="bg3" width="100%" colSpan=3><img src="/wtlgifs/web_transparent.gif" alt="Transparent Image" CLASS="headerImg" TITLE="Transparent Image"  NAME="web_transparent" HSPACE=0 VSPACE=0 BORDER=0 HEIGHT=3 WIDTH=10 /></TD>
+</tr>
+</table>
+<a name="main_content"></a>
+</DIV>
+<div class="pagebodydiv">
+<!--  ** END OF twbkwbis.P_OpenDoc **  -->
+<div class="infotextdiv"><table  CLASS="infotexttable" SUMMARY="This layout table contains information that may be helpful in understanding the content and functionality of this page.  It could be a brief set of instructions, a description of error messages, or other special information."><tr><td CLASS="indefault">&nbsp;</td><td CLASS="indefault"><SPAN class="infotext"> Select the Course Number to get further detail on the course. Select the desired Schedule Type to find available classes for the course.</SPAN></td></tr></table><p></DIV>
+<table  CLASS="datadisplaytable" SUMMARY="This table lists all course detail for the selected term." WIDTH="100%">
+<tr>
+<td CLASS="nttitle" scope="colgroup" ><a href="/PROD/bwckctlg.p_disp_course_detail?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=++2A">PHYC   2A - Introductory Physics</a></td>
+</tr>
+<tr>
+<TD CLASS="ntdefault">
+First course in a two-semester sequence required of or applicable to students pursuing degrees in pre-medicine, biology, veterinary science, physical therapy, and architecture. Topics include kinematics, dynamics, work and energy, momentum, rotational motion, simple harmonic motion, fluids, heat, and thermodynamics.
+<br />
+    3.000 Credit hours
+<br />
+   52.500   Lecture hours
+<br />
+   17.500   Lab hours
+<br />
+<br />
+<a href="/PROD/bwckctlg.p_disp_catalog_syllabus?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=++2A">Syllabus Available</a>
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Schedule Types: </SPAN>Lecture, Lab .85, Lecture/Lab, Online Learning, Online Lab 
+<br />
+<br />
+Physics Division
+<br />
+Physics Department
+<br />
+<br />
+<SPAN class="fieldlabeltext">Course Attributes: </SPAN><br />CalGETC 5A: Physical Sciences, CCSF 5: Natural Sciences 
+<br />
+<br />
+<tr>
+<td CLASS="nttitle" scope="colgroup" ><a href="/PROD/bwckctlg.p_disp_course_detail?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=++2B">PHYC   2B - Introductory Physics</a></td>
+</tr>
+<tr>
+<TD CLASS="ntdefault">
+Second course in an algebra/trigonometry-based two semester sequence. Core topics include electricity & magnetism, light, and selected topics in modem physics.
+<br />
+    3.000 Credit hours
+<br />
+   52.500   Lecture hours
+<br />
+   17.500   Lab hours
+<br />
+<br />
+<a href="/PROD/bwckctlg.p_disp_catalog_syllabus?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=++2B">Syllabus Available</a>
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Schedule Types: </SPAN>Lecture, Lab .85, Lecture/Lab, <a href="/PROD/bwckctlg.p_disp_listcrse?term_in=202730&amp;subj_in=PHYC&amp;crse_in=++2B&amp;schd_in=O">Online Learning</a>, Online Lab 
+<br />
+<br />
+Physics Division
+<br />
+Physics Department
+<br />
+<br />
+<SPAN class="fieldlabeltext">Course Attributes: </SPAN><br />CalGETC 5A: Physical Sciences 
+<br />
+<br />
+<tr>
+<td CLASS="nttitle" scope="colgroup" ><a href="/PROD/bwckctlg.p_disp_course_detail?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=++4A">PHYC   4A - Mechanics for Sci and Engn</a></td>
+</tr>
+<tr>
+<TD CLASS="ntdefault">
+This is the first course in a calculus-based four-semester sequence. Core topics include kinematics, dynamics, energy, momentum, rotation, gravitation, oscillations, and fluids.
+<br />
+    3.000 Credit hours
+<br />
+   52.500   Lecture hours
+<br />
+   17.500   Lab hours
+<br />
+<br />
+<a href="/PROD/bwckctlg.p_disp_catalog_syllabus?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=++4A">Syllabus Available</a>
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Schedule Types: </SPAN>Lecture, Lab .85, <a href="/PROD/bwckctlg.p_disp_listcrse?term_in=202730&amp;subj_in=PHYC&amp;crse_in=++4A&amp;schd_in=N">Lecture/Lab</a>, Online Learning, Online Lab 
+<br />
+<br />
+Physics Division
+<br />
+Physics Department
+<br />
+<br />
+<SPAN class="fieldlabeltext">Course Attributes: </SPAN><br />CalGETC 5A: Physical Sciences, CCSF 5: Natural Sciences 
+<br />
+<br />
+<tr>
+<td CLASS="nttitle" scope="colgroup" ><a href="/PROD/bwckctlg.p_disp_course_detail?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=++4B">PHYC   4B - Elec & Mag for Sci and Engn</a></td>
+</tr>
+<tr>
+<TD CLASS="ntdefault">
+This is the second course in a calculus-based four-semester sequence. Core topics include electric and magnetic fields, electric potential, capacitance, resistance, inductance, DC and AC circuits, and Maxwell's Equations.
+<br />
+    3.000 Credit hours
+<br />
+   52.500   Lecture hours
+<br />
+   17.500   Lab hours
+<br />
+<br />
+<a href="/PROD/bwckctlg.p_disp_catalog_syllabus?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=++4B">Syllabus Available</a>
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Schedule Types: </SPAN>Lecture, Lab .85, <a href="/PROD/bwckctlg.p_disp_listcrse?term_in=202730&amp;subj_in=PHYC&amp;crse_in=++4B&amp;schd_in=N">Lecture/Lab</a>, Online Learning, Online Lab 
+<br />
+<br />
+Physics Division
+<br />
+Physics Department
+<br />
+<br />
+<SPAN class="fieldlabeltext">Course Attributes: </SPAN><br />CalGETC 5A: Physical Sciences 
+<br />
+<br />
+<tr>
+<td CLASS="nttitle" scope="colgroup" ><a href="/PROD/bwckctlg.p_disp_course_detail?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=++4C">PHYC   4C - Wave & Therm for Sci and Engn</a></td>
+</tr>
+<tr>
+<TD CLASS="ntdefault">
+This is the third course in a calculus-based four-semester sequence. Core topics include mechanical, sound, and light waves; geometrical and physical optics; and thermodynamics.
+<br />
+    3.000 Credit hours
+<br />
+   52.500   Lecture hours
+<br />
+   17.500   Lab hours
+<br />
+<br />
+<a href="/PROD/bwckctlg.p_disp_catalog_syllabus?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=++4C">Syllabus Available</a>
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Schedule Types: </SPAN>Lecture, Lab .85, <a href="/PROD/bwckctlg.p_disp_listcrse?term_in=202730&amp;subj_in=PHYC&amp;crse_in=++4C&amp;schd_in=N">Lecture/Lab</a> 
+<br />
+<br />
+Physics Division
+<br />
+Physics Department
+<br />
+<br />
+<SPAN class="fieldlabeltext">Course Attributes: </SPAN><br />CalGETC 5A: Physical Sciences 
+<br />
+<br />
+<tr>
+<td CLASS="nttitle" scope="colgroup" ><a href="/PROD/bwckctlg.p_disp_course_detail?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=++4D">PHYC   4D - Mod Physics for Sci and Engn</a></td>
+</tr>
+<tr>
+<TD CLASS="ntdefault">
+This is the fourth course in a calculus-based four-semester sequence. Core modern physics topics include special relativity, quantum mechanics, atomic physics, and solid state physics.
+<br />
+    3.000 Credit hours
+<br />
+   52.500   Lecture hours
+<br />
+   17.500   Lab hours
+<br />
+<br />
+<a href="/PROD/bwckctlg.p_disp_catalog_syllabus?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=++4D">Syllabus Available</a>
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Schedule Types: </SPAN>Lecture, Lab .85, <a href="/PROD/bwckctlg.p_disp_listcrse?term_in=202730&amp;subj_in=PHYC&amp;crse_in=++4D&amp;schd_in=N">Lecture/Lab</a> 
+<br />
+<br />
+Physics Division
+<br />
+Physics Department
+<br />
+<br />
+<SPAN class="fieldlabeltext">Course Attributes: </SPAN><br />CalGETC 5A: Physical Sciences 
+<br />
+<br />
+<tr>
+<td CLASS="nttitle" scope="colgroup" ><a href="/PROD/bwckctlg.p_disp_course_detail?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+10">PHYC  10 - Conceptual Physics</a></td>
+</tr>
+<tr>
+<TD CLASS="ntdefault">
+An overview of physics. Content is taught at a conceptual level using basic math such as ratios, square roots, scientific notation, graph interpretation, slope and simple algebra. Topics include mechanics, properties of matter, heat, sound, electricity, magnetism, light, and nuclear physics.
+<br />
+    3.000 Credit hours
+<br />
+   52.500   Lecture hours
+<br />
+<br />
+<a href="/PROD/bwckctlg.p_disp_catalog_syllabus?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+10">Syllabus Available</a>
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Schedule Types: </SPAN><a href="/PROD/bwckctlg.p_disp_listcrse?term_in=202730&amp;subj_in=PHYC&amp;crse_in=+10&amp;schd_in=A">Lecture</a>, <a href="/PROD/bwckctlg.p_disp_listcrse?term_in=202730&amp;subj_in=PHYC&amp;crse_in=+10&amp;schd_in=O">Online Learning</a> 
+<br />
+<a href="/PROD/bwckctlg.p_disp_listcrse?term_in=202730&amp;subj_in=PHYC&amp;crse_in=+10&amp;schd_in=%">All Sections for this Course</a>
+<br />
+<br />
+Physics Division
+<br />
+Physics Department
+<br />
+<br />
+<SPAN class="fieldlabeltext">Course Attributes: </SPAN><br />CalGETC 5A: Physical Sciences, CCSF 5: Natural Sciences 
+<br />
+<br />
+<tr>
+<td CLASS="nttitle" scope="colgroup" ><a href="/PROD/bwckctlg.p_disp_course_detail?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+10L">PHYC  10L - Conceptual Physics Laboratory</a></td>
+</tr>
+<tr>
+<TD CLASS="ntdefault">
+A laboratory course covering basic concepts in physics. Core topics include mechanics, energy, heat, sound, electricity, magnetism, light, and nuclear physics.
+<br />
+    1.000 Credit hours
+<br />
+   52.500   Lab hours
+<br />
+<br />
+<a href="/PROD/bwckctlg.p_disp_catalog_syllabus?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+10L">Syllabus Available</a>
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Schedule Types: </SPAN><a href="/PROD/bwckctlg.p_disp_listcrse?term_in=202730&amp;subj_in=PHYC&amp;crse_in=+10L&amp;schd_in=AA">Lab .85</a> 
+<br />
+<br />
+Physics Division
+<br />
+Physics Department
+<br />
+<br />
+<SPAN class="fieldlabeltext">Course Attributes: </SPAN><br />CalGETC 5C: Science Laboratory 
+<br />
+<br />
+<tr>
+<td CLASS="nttitle" scope="colgroup" ><a href="/PROD/bwckctlg.p_disp_course_detail?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+2AC">PHYC  2AC - Intro Phyc I Calc Sup</a></td>
+</tr>
+<tr>
+<TD CLASS="ntdefault">
+PHYC 2AC expands on topics covered in PHYC 2A, with applications of calculus to problems in physics. Together with PHYC 2A and 2AL, PHYC 2AC may meet lower division requirements for life science majors at various universities. 
+
+<br />
+    0.500 Credit hours
+<br />
+   14.000   Lecture hours
+<br />
+<br />
+<a href="/PROD/bwckctlg.p_disp_catalog_syllabus?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+2AC">Syllabus Available</a>
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Schedule Types: </SPAN>Lecture, Online Learning 
+<br />
+<br />
+Physics Division
+<br />
+Physics Department
+<br />
+<br />
+<tr>
+<td CLASS="nttitle" scope="colgroup" ><a href="/PROD/bwckctlg.p_disp_course_detail?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+2AL">PHYC  2AL - Intro to Physics Laboratory I</a></td>
+</tr>
+<tr>
+<TD CLASS="ntdefault">
+First laboratory course in an algebra-based two semester sequence. Core topics include experiments in kinematics, dynamics, energy, momentum, rotation, oscillations, fluids, and thermodynamics.
+<br />
+    1.000 Credit hours
+<br />
+   52.500   Lab hours
+<br />
+<br />
+<a href="/PROD/bwckctlg.p_disp_catalog_syllabus?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+2AL">Syllabus Available</a>
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Schedule Types: </SPAN>Lab .85 
+<br />
+<br />
+Physics Division
+<br />
+Physics Department
+<br />
+<br />
+<SPAN class="fieldlabeltext">Course Attributes: </SPAN><br />CalGETC 5C: Science Laboratory 
+<br />
+<br />
+<tr>
+<td CLASS="nttitle" scope="colgroup" ><a href="/PROD/bwckctlg.p_disp_course_detail?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+2BC">PHYC  2BC - Intro Phys II-Calc Supp</a></td>
+</tr>
+<tr>
+<TD CLASS="ntdefault">
+PHYC 2BC expands on topics covered in PHYC 2B with applications of calculus to problems in physics.  Together with PHYC 2B and 2BL, PHYC 2BC may meet lower division requirements for life science majors at various universities.
+<br />
+    0.500 Credit hours
+<br />
+   14.000   Lecture hours
+<br />
+<br />
+<a href="/PROD/bwckctlg.p_disp_catalog_syllabus?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+2BC">Syllabus Available</a>
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Schedule Types: </SPAN>Lecture, <a href="/PROD/bwckctlg.p_disp_listcrse?term_in=202730&amp;subj_in=PHYC&amp;crse_in=+2BC&amp;schd_in=O">Online Learning</a> 
+<br />
+<br />
+Physics Division
+<br />
+Physics Department
+<br />
+<br />
+<tr>
+<td CLASS="nttitle" scope="colgroup" ><a href="/PROD/bwckctlg.p_disp_course_detail?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+2BL">PHYC  2BL - Intro to Physics Laboratory II</a></td>
+</tr>
+<tr>
+<TD CLASS="ntdefault">
+Second laboratory course in an algebra-based two semester sequence. Core topics include experiments in electricity, magnetism, electric circuits, and optics.
+<br />
+    1.000 Credit hours
+<br />
+   52.500   Lab hours
+<br />
+<br />
+<a href="/PROD/bwckctlg.p_disp_catalog_syllabus?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+2BL">Syllabus Available</a>
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Schedule Types: </SPAN><a href="/PROD/bwckctlg.p_disp_listcrse?term_in=202730&amp;subj_in=PHYC&amp;crse_in=+2BL&amp;schd_in=AA">Lab .85</a>, Online Learning, Online Lab 
+<br />
+<br />
+Physics Division
+<br />
+Physics Department
+<br />
+<br />
+<SPAN class="fieldlabeltext">Course Attributes: </SPAN><br />CalGETC 5C: Science Laboratory 
+<br />
+<br />
+<tr>
+<td CLASS="nttitle" scope="colgroup" ><a href="/PROD/bwckctlg.p_disp_course_detail?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+41">PHYC  41 - Preparatory Physics</a></td>
+</tr>
+<tr>
+<TD CLASS="ntdefault">
+A single semester course emphasizing concepts and problem solving in kinematics, dynamics, energy, momentum, rotational motion and electricity. This course is intended to prepare students to take a college-level, problem-solving physics course using calculus.
+<br />
+    3.000 Credit hours
+<br />
+   52.500   Lecture hours
+<br />
+<br />
+<a href="/PROD/bwckctlg.p_disp_catalog_syllabus?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+41">Syllabus Available</a>
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Schedule Types: </SPAN>Lecture 
+<br />
+<br />
+Physics Division
+<br />
+Physics Department
+<br />
+<br />
+<SPAN class="fieldlabeltext">Course Attributes: </SPAN><br />CalGETC 5A: Physical Sciences, CCSF 5: Natural Sciences 
+<br />
+<br />
+<tr>
+<td CLASS="nttitle" scope="colgroup" ><a href="/PROD/bwckctlg.p_disp_course_detail?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+4AL">PHYC  4AL - Mech Lab For Sci & Eng</a></td>
+</tr>
+<tr>
+<TD CLASS="ntdefault">
+First laboratory course in a calculus-based four-semester sequence. Core topics include experiments in kinematics, dynamics, energy, momentum, rotation, and oscillations.
+<br />
+    1.000 Credit hours
+<br />
+   52.500   Lab hours
+<br />
+<br />
+<a href="/PROD/bwckctlg.p_disp_catalog_syllabus?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+4AL">Syllabus Available</a>
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Schedule Types: </SPAN><a href="/PROD/bwckctlg.p_disp_listcrse?term_in=202730&amp;subj_in=PHYC&amp;crse_in=+4AL&amp;schd_in=AA">Lab .85</a>, Online Learning, Online Hybrid, Online Lab 
+<br />
+<br />
+Physics Division
+<br />
+Physics Department
+<br />
+<br />
+<SPAN class="fieldlabeltext">Course Attributes: </SPAN><br />CalGETC 5C: Science Laboratory 
+<br />
+<br />
+<tr>
+<td CLASS="nttitle" scope="colgroup" ><a href="/PROD/bwckctlg.p_disp_course_detail?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+4BL">PHYC  4BL - E&M Lab For Sci & Eng</a></td>
+</tr>
+<tr>
+<TD CLASS="ntdefault">
+Second laboratory course in a calculus-based four-semester sequence covering the topics of electricity and magnetism.
+<br />
+    1.000 Credit hours
+<br />
+   52.500   Lab hours
+<br />
+<br />
+<a href="/PROD/bwckctlg.p_disp_catalog_syllabus?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+4BL">Syllabus Available</a>
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Schedule Types: </SPAN><a href="/PROD/bwckctlg.p_disp_listcrse?term_in=202730&amp;subj_in=PHYC&amp;crse_in=+4BL&amp;schd_in=AA">Lab .85</a> 
+<br />
+<br />
+Physics Division
+<br />
+Physics Department
+<br />
+<br />
+<SPAN class="fieldlabeltext">Course Attributes: </SPAN><br />CalGETC 5C: Science Laboratory 
+<br />
+<br />
+<tr>
+<td CLASS="nttitle" scope="colgroup" ><a href="/PROD/bwckctlg.p_disp_course_detail?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+4CL">PHYC  4CL - Wave & Therm Lab For Sci & Eng</a></td>
+</tr>
+<tr>
+<TD CLASS="ntdefault">
+Third laboratory course in a calculus-based four-semester sequence. Core topics include experiments in sound, waves, electrical oscillations, thermodynamics, geometrical optics, and physical optics.
+<br />
+    1.000 Credit hours
+<br />
+   52.500   Lab hours
+<br />
+<br />
+<a href="/PROD/bwckctlg.p_disp_catalog_syllabus?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+4CL">Syllabus Available</a>
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Schedule Types: </SPAN><a href="/PROD/bwckctlg.p_disp_listcrse?term_in=202730&amp;subj_in=PHYC&amp;crse_in=+4CL&amp;schd_in=AA">Lab .85</a> 
+<br />
+<br />
+Physics Division
+<br />
+Physics Department
+<br />
+<br />
+<SPAN class="fieldlabeltext">Course Attributes: </SPAN><br />CalGETC 5C: Science Laboratory 
+<br />
+<br />
+<tr>
+<td CLASS="nttitle" scope="colgroup" ><a href="/PROD/bwckctlg.p_disp_course_detail?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+4DL">PHYC  4DL - Mod. Phys Lab For Sci & Eng</a></td>
+</tr>
+<tr>
+<TD CLASS="ntdefault">
+Last laboratory course in a calculus-based four-semester sequence. Core topics include experiments in modern physics, including the Michelson interferometer, photoelectric effect, longitudinal laser modes, Zeeman effect, and atomic spectra.
+<br />
+    1.000 Credit hours
+<br />
+   52.500   Lab hours
+<br />
+<br />
+<a href="/PROD/bwckctlg.p_disp_catalog_syllabus?cat_term_in=202730&amp;subj_code_in=PHYC&amp;crse_numb_in=+4DL">Syllabus Available</a>
+<br />
+<SPAN class="fieldlabeltext">Levels: </SPAN>Credit Classes 
+<br />
+<SPAN class="fieldlabeltext">Schedule Types: </SPAN><a href="/PROD/bwckctlg.p_disp_listcrse?term_in=202730&amp;subj_in=PHYC&amp;crse_in=+4DL&amp;schd_in=AA">Lab .85</a> 
+<br />
+<br />
+Physics Division
+<br />
+Physics Department
+<br />
+<br />
+<SPAN class="fieldlabeltext">Course Attributes: </SPAN><br />CalGETC 5C: Science Laboratory 
+<br />
+<br />
+</table>
+<br />
+<form action="bwckctlg.xml" method="POST" NAME="XML">
+<input type="hidden" name="term_in" value="202730" />
+<input type="hidden" name="subj_in" value="	PHYC	" />
+<input type="hidden" name="title_in" value="%%" />
+<input type="hidden" name="divs_in" value="%" />
+<input type="hidden" name="dept_in" value="%" />
+<input type="hidden" name="coll_in" value="%" />
+<input type="hidden" name="schd_in" value="" />
+<input type="hidden" name="levl_in" value="" />
+<input type="hidden" name="attr_in" value="" />
+<input type="hidden" name="crse_strt_in" value="" />
+<input type="hidden" name="crse_end_in" value="" />
+<input type="hidden" name="cred_from_in" value="" />
+<input type="hidden" name="cred_to_in" value="" />
+<input type="hidden" name="last_updated" value="" />
+<table  CLASS="datadisplaytable" SUMMARY="This is for formatting of the bottom links." WIDTH="50%">
+<tr>
+<TD CLASS="ntdefault">
+<a href="javascript:history.go(-1)" onMouseOver="window.status='Return to Previous';  return true" onFocus="window.status='Return to Previous';  return true" onMouseOut="window.status='';  return true"onBlur="window.status='';  return true">Return to Previous</a>
+</TD>
+<td CLASS="ntdefault"><a href="/PROD/bwckctlg.p_disp_dyn_ctlg">New Search</a></td>
+<TD CLASS="ntdefault">
+<td CLASS="ntdefault"><a href="/PROD/bwckctlg.xml" OnClick="javascript: XML.submit();return false">XML Extract</a></td>
+</TD>
+</tr>
+</table>
+</form>
+
+<!--  ** START OF twbkwbis.P_CloseDoc **  -->
+<table  CLASS="plaintable" SUMMARY="This is table displays line separator at end of the page." WIDTH="100%" cellSpacing=0 cellPadding=0 border=0><tr><TD class="bgtabon" width="100%" colSpan=2><img src="/wtlgifs/web_transparent.gif" alt="Transparent Image" CLASS="headerImg" TITLE="Transparent Image"  NAME="web_transparent" HSPACE=0 VSPACE=0 BORDER=0 HEIGHT=3 WIDTH=10 /></TD></tr></table>
+<a href="#top" onMouseover="window.status='Skip to top of page'; return true" onMouseout="window.status=''; return true" OnFocus="window.status='Skip to top of page'; return true" onBlur="window.status=''; return true" class="skiplinks">Skip to top of page</a>
+</DIV>
+<div class="footerafterdiv">
+
+</DIV>
+<div class="globalafterdiv">
+
+</DIV>
+<div class="globalfooterdiv">
+
+</DIV>
+<div class="pagefooterdiv">
+<SPAN class="releasetext">Release: 8.7.2.4A</SPAN>
+</DIV>
+<div class="poweredbydiv">
+</DIV>
+<DIV class="div1"></DIV>
+<DIV class="div2"></DIV>
+<DIV class="div3"></DIV>
+<DIV class="div4"></DIV>
+<DIV class="div5"></DIV>
+<DIV class="div6"></DIV>
+<div class="banner_copyright"> <br><h5>© 2026 Ellucian Company L.P. and its affiliates.<br></h5></div>
+</body>
+</html>

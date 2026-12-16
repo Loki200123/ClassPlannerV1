@@ -63,3 +63,15 @@ test('chains: MATH 1A, 1B, 1C all planned -> only 1A stays', () => {
   const st = checkTermPlan(['MATH 1A', 'MATH 1B', 'MATH 1C'], { 'MATH 1B': c('MATH 1A'), 'MATH 1C': c('MATH 1B') }, new Set());
   assert.deepEqual([...st].filter(([, s]) => s.verdict === 'yes').map(([k]) => k), ['MATH 1A']);
 });
+
+test('CCSF: exact catalog links; override codes dropped', async () => {
+  const { ccsfCatalogLinks } = await import('../adapters/ccsf/prereq');
+  const links = ccsfCatalogLinks(read('ccsf/fixtures/catalog-list-phyc.html'));
+  assert.equal(links.get('PHYC 4B'), '/bwckctlg.p_disp_course_detail?cat_term_in=202730&subj_code_in=PHYC&crse_numb_in=++4B');
+  assert.ok(links.has('PHYC 10'));
+  const html = '<SPAN class="fieldlabeltext">Prerequisites: </SPAN><br />Physic Prereq Check Override 4B-- or Calculus Placement 130- or Credit Classes level <a href="#">MATH 110B</a> Minimum Grade of C<br /><br />';
+  assert.deepEqual(parseCcsfPrereqs(html), {
+    kind: 'any',
+    items: [{ kind: 'other', text: 'Calculus Placement 130' }, c('MATH 110B')],
+  });
+});

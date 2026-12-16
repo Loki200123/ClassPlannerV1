@@ -13,7 +13,7 @@ import {
   type BannerTerm,
 } from '../src/adapters/fhda/banner';
 import { CCSF_BANNER, ccsfCourseKeys, parseCcsfSeats, parseCcsfSections, parseCcsfTermOption } from '../src/adapters/ccsf/schedule';
-import { ccsfCatalogUrl, parseCcsfPrereqs } from '../src/adapters/ccsf/prereq';
+import { ccsfCatalogLinks, ccsfSubjectCatalogUrl, parseCcsfPrereqs } from '../src/adapters/ccsf/prereq';
 import { fhdaConcurrentCodes, parseFhdaPrereqs } from '../src/adapters/fhda/prereq';
 import type { Prereq } from '../src/model/prereq';
 import type { Section } from '../src/model/types';
@@ -231,23 +231,42 @@ async function deAnzaPrereqs(results: Imported[], todo: string[]): Promise<Prere
 
 async function ccsfPrereqs(_results: Imported[], todo: string[]): Promise<PrereqMap> {
   const out: PrereqMap = {};
-  const client = new Client('');
-  let n = 0;
+  const client = new Client(CCSF_BANNER);
+  // exact catalog links, one list per subject
+  const bySubject = new Map<string, { term: string; codes: string[] }>();
   for (const code of todo) {
     const k = ccsfKeys.get(code);
     if (!k) continue;
-    try {
-      const page = await client.text(ccsfCatalogUrl(CCSF_BANNER, k.term, k.subject, k.number));
-      if (/Detailed Course Information/i.test(page) && !/No course to display/i.test(page)) out[code] = parseCcsfPrereqs(page);
-    } catch (e) {
-      console.warn(`    prerequisites for ${code} failed:`, (e as Error).message);
-    }
-    if (++n % 200 === 0) console.log(`    prerequisites ${n}/${todo.length}`);
-    await sleep(400);
+    if (!bySubject.has(k.subject)) bySubject.set(k.subject, { term: k.term, codes: [] });
+    bySubject.get(k.subject)!.codes.push(code);
   }
+  let n = 0;
+  for (const [subject, { term, codes }] of bySubject) {
+    let links = new Map<string, string>();
+    try {
+      links = ccsfCatalogLinks(await client.text(ccsfSubjectCatalogUrl('', term, subject)));
+    } catch (e) {
+      console.warn(`    catalog list for ${subject} failed:`, (e as Error).message);
+    }
+    await sleep(400);
+    for (const code of codes) {
+      const path = links.get(code);
+      if (!path) continue;
+      try {
+        const page = await client.text(path);
+        if (/Detailed Course Information/i.test(page) && !/No course to display/i.test(page)) out[code] = parseCcsfPrereqs(page);
+      } catch (e) {
+        console.warn(`    prerequisites for ${code} failed:`, (e as Error).message);
+      }
+      if (++n % 200 === 0) console.log(`    prerequisites ${n}/${todo.length}`);
+      await sleep(400);
+    }
+  }
+  console.log(`    CCSF prerequisites found for ${Object.keys(out).length}/${todo.length} courses`);
   return out;
 }
 
+const PREREQ_VERSION = 2;
 const PREREQ_MAX_AGE_MS = 7 * 24 * 3600 * 1000; // prerequisites change rarely: re-download weekly
 
 /** Prerequisites saved by an earlier run (if fresh enough), so only new courses are looked up. */
@@ -258,7 +277,7 @@ function savedPrereqs(outDir: string, collegeId: string): { map: PrereqMap; fetc
   for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
     try {
       const file = JSON.parse(readFileSync(join(dir, f), 'utf8')) as ScheduleFile;
-      if (file.prereqs && file.prereqsFetchedAt && (!best || file.prereqsFetchedAt > best.fetchedAt))
+      if (file.prereqs && file.prereqsFetchedAt && file.prereqsVersion === PREREQ_VERSION && (!best || file.prereqsFetchedAt > best.fetchedAt))
         best = { map: file.prereqs, fetchedAt: file.prereqsFetchedAt };
     } catch {
       /* ignore a broken old file */
@@ -307,7 +326,7 @@ async function main() {
       for (const { term, sections } of results) {
         const codes = new Set(sections.map((s) => s.courseCode));
         const termPrereqs = Object.fromEntries(Object.entries(prereqs).filter(([c]) => codes.has(c)));
-        const file: ScheduleFile = { version: 1, collegeId, term, fetchedAt, sections, prereqs: termPrereqs, prereqsFetchedAt };
+        const file: ScheduleFile = { version: 1, collegeId, term, fetchedAt, sections, prereqs: termPrereqs, prereqsFetchedAt, prereqsVersion: PREREQ_VERSION };
         const rel = `${collegeId}/${term.code}.json`;
         mkdirSync(join(outDir, collegeId), { recursive: true });
         writeFileSync(join(outDir, rel), JSON.stringify(file));

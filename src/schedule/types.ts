@@ -11,6 +11,8 @@ export interface ScheduleFile {
   /** Prerequisites by course code (null = none listed). Missing on older files. */
   prereqs?: Record<string, Prereq | null>;
   prereqsFetchedAt?: string;
+  /** bumped when prerequisite parsing changes, so saved ones are re-downloaded */
+  prereqsVersion?: number;
 }
 
 export interface ScheduleTerm {

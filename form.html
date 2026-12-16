@@ -1,0 +1,535 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/transitional.dtd">
+<HTML lang="en">
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="Pragma" name="Cache-Control" content="no-cache">
+<meta http-equiv="Cache-Control" name="Cache-Control" content="no-cache">
+<LINK REL="stylesheet" HREF="/css/web_defaultapp.css" TYPE="text/css">
+<LINK REL="stylesheet" HREF="/css/web_defaultprint.css" TYPE="text/css" media="print">
+<link rel="stylesheet" type="text/css" href="/css/app-overrides.css">
+<link rel="stylesheet" type="text/css" href="/css/common-platform.css">
+<link rel="stylesheet" type="text/css" href="/css/common-controls.css">
+<LINK REL="stylesheet" type="text/css" href="/css/jquery/jquery.autocomplete.css">
+<LINK REL="stylesheet" type="text/css" href="/css/cascade.css">
+<!--[if IE 6]><link href="/css/ie6.css" rel="stylesheet" type="text/css"><![endif]-->
+<!--[if IE 7]><link href="/css/ie7.css" rel="stylesheet" type="text/css"><![endif]-->
+<!--[if IE 8]><link href="/css/ie8.css" rel="stylesheet" type="text/css"><![endif]-->
+<LINK REL="stylesheet" type="text/css" href="/css/cascade-print.css" media="print">
+<script type="text/javascript" src="/js/jquery-1.6.1.min.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.includeMany-1.2.0.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.history.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery-ui-personalized-1.5.3.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.colorpicker.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.autocomplete.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.form.js"></script>
+<script type="text/javascript" src="/js/jquery/json2xml.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.jsonp-2.1.3.min.js"></script>
+<script type="text/javascript" src="/js/serviceProperties.js"></script>
+<script type="text/javascript" src="/js/common-controls-min.js"></script>
+<script type="text/javascript" src="/js/common-integrate-min.js"></script>
+<script type="text/javascript" src="/js/common-navigation-min.js"></script>
+<script type="text/javascript" src="/js/common-platform-min.js"></script>
+<script type="text/javascript" src="/js/cascade-utils-min.js"></script>
+<script type="text/javascript" src="/js/cascade-controls-min.js"></script>
+<script type="text/javascript" src="/js/udcxml-service-min.js"></script>
+<script type="text/javascript" src="/js/cascade-parser-min.js"></script>
+<script type="text/javascript" src="/js/cascade-ext-min.js"></script>
+<title>Class Schedule Search</title>
+<meta http-equiv="Content-Script-Type" name="Default_Script_Language" content="text/javascript">
+<SCRIPT LANGUAGE="JavaScript" TYPE="text/javascript">
+<!-- Hide JavaScript from older browsers 
+window.onunload = function() {submitcount=0;}
+var submitcount=0;
+function checkSubmit() {
+if (submitcount == 0)
+   {
+   submitcount++;
+   return true;
+   }
+else
+   {
+alert("Your changes have already been submitted.");
+   return false;
+   }
+}
+//  End script hiding -->
+</SCRIPT>
+<SCRIPT LANGUAGE="JavaScript" TYPE="text/javascript">
+<!-- Hide JavaScript from older browsers 
+//  Function to open a window
+function windowOpen(window_url) {
+   helpWin = window.open(window_url,'','toolbar=yes,status=no,scrollbars=yes,menubar=yes,resizable=yes,directories=no,location=no,width=350,height=400');
+   if (document.images) { 
+       if (helpWin) helpWin.focus()
+   }
+}
+//  End script hiding -->
+</SCRIPT>
+<SCRIPT LANGUAGE="JavaScript" TYPE="text/javascript">
+<!-- Hide JavaScript from older browsers 
+var level_depth = "0";
+var userDetails = "";
+var wcMessage = "";
+var locale_val = "AMERICAN_AMERICA";
+var locale_lang = "en_US";
+var help_width= "450";
+var help_height = "500";
+//  End script hiding -->
+</SCRIPT>
+</head>
+<body>
+<div class="headerwrapperdiv">
+<div class="pageheaderdiv1">
+<a href="#main_content" onMouseover="window.status='Go to Main Content'; return true" onMouseout="window.status=''; return true" OnFocus="window.status='Go to Main Content'; return true" onBlur="window.status=''; return true" class="skiplinks">Go to Main Content</a>
+<h1>City College of San Francisco (PROD)</h1></DIV><div class="headerlinksdiv">
+</DIV>
+<table  CLASS="plaintable" SUMMARY="This table displays Menu Items and Banner Search textbox." WIDTH="100%">
+<tr>
+<TD CLASS="pldefault">
+<div class="headerlinksdiv2">
+&nbsp;
+</div>
+</TD>
+<TD CLASS="pldefault"><p class="rightaligntext" /p>
+<SPAN class="pageheaderlinks">
+<a href="/wtlhelp/twbhhelp.htm" accesskey="H" onClick="popup = window.open('/wtlhelp/twbhhelp.htm', 'PopupPage','height=500,width=450,scrollbars=yes,resizable=yes'); return false" target="_blank" onMouseOver="window.status='';  return true" onMouseOut="window.status=''; return true"onFocus="window.status='';  return true" onBlur="window.status=''; return true"  class="submenulinktext2">HELP</a>
+|
+<a href="twbkwbis.P_Logout" accesskey="3" class="submenulinktext2">EXIT</a>
+</span>
+</TD>
+</tr>
+</table>
+</DIV>
+<div class="pagetitlediv">
+<table  CLASS="plaintable" SUMMARY="This table displays title and static header displays." WIDTH="100%">
+<tr>
+<TD CLASS="pldefault">
+<h2>Class Schedule Search</h2>
+</TD>
+<TD CLASS="pldefault">
+&nbsp;
+</TD>
+<TD CLASS="pldefault"><p class="rightaligntext" /p>
+<div class="staticheaders">
+Spring 2027<br>
+Dec 15, 2026<br>
+</div>
+</TD>
+</tr>
+<tr>
+<TD class="bg3" width="100%" colSpan=3><img src="/wtlgifs/web_transparent.gif" alt="Transparent Image" CLASS="headerImg" TITLE="Transparent Image"  NAME="web_transparent" HSPACE=0 VSPACE=0 BORDER=0 HEIGHT=3 WIDTH=10 /></TD>
+</tr>
+</table>
+<a name="main_content"></a>
+</DIV>
+<div class="pagebodydiv">
+<!--  ** END OF twbkwbis.P_OpenDoc **  -->
+
+<form action="/PROD/bwckschd.p_get_crse_unsec" method="post" onSubmit="return checkSubmit()">
+<input type="hidden" name="term_in" value="202730" />
+<input type="hidden" name="sel_subj" value="dummy" />
+<input type="hidden" name="sel_day" value="dummy" />
+<input type="hidden" name="sel_schd" value="dummy" />
+<input type="hidden" name="sel_insm" value="dummy" />
+<input type="hidden" name="sel_camp" value="dummy" />
+<input type="hidden" name="sel_levl" value="dummy" />
+<input type="hidden" name="sel_sess" value="dummy" />
+<input type="hidden" name="sel_instr" value="dummy" />
+<input type="hidden" name="sel_ptrm" value="dummy" />
+<input type="hidden" name="sel_attr" value="dummy" />
+<table  CLASS="dataentrytable" SUMMARY="Table is used to present the course search criteria">
+<tr>
+<td CLASS="delabel" scope="row" ><LABEL for=subj_id><SPAN class="fieldlabeltext">Subject: </SPAN></LABEL></td>
+<TD COLSPAN="7" CLASS="dedefault">
+<select name="sel_subj" size="10" MULTIPLE ID="subj_id">
+<OPTION VALUE="AAPS">Academic Achievmt Pers Success</OPTION>
+<OPTION VALUE="ACCT">Accounting</OPTION>
+<OPTION VALUE="ADMJ">Administration of Justice</OPTION>
+<OPTION VALUE="AFAM">African American Studies</OPTION>
+<OPTION VALUE="AMSL">American Sign Language</OPTION>
+<OPTION VALUE="AMS">American Studies</OPTION>
+<OPTION VALUE="ANTH">Anthropology</OPTION>
+<OPTION VALUE="ARCH">Architecture</OPTION>
+<OPTION VALUE="ART">Art</OPTION>
+<OPTION VALUE="ARTH">Art History</OPTION>
+<OPTION VALUE="ASAM">Asian American Studies</OPTION>
+<OPTION VALUE="ASIA">Asian Studies</OPTION>
+<OPTION VALUE="ASTR">Astronomy</OPTION>
+<OPTION VALUE="AUTO">Automotive Technology</OPTION>
+<OPTION VALUE="BIO">Biology</OPTION>
+<OPTION VALUE="BTEC">Biotechnology</OPTION>
+<OPTION VALUE="BCST">Broadcast Electronic Media</OPTION>
+<OPTION VALUE="BIM">Building Information Modeling</OPTION>
+<OPTION VALUE="BSL">Business Law</OPTION>
+<OPTION VALUE="CVT">Cardiovascular Technician</OPTION>
+<OPTION VALUE="CRER">Career Development</OPTION>
+<OPTION VALUE="CHEM">Chemistry</OPTION>
+<OPTION VALUE="CDEV">Child Dev/Family Studies</OPTION>
+<OPTION VALUE="CHIN">Chinese</OPTION>
+<OPTION VALUE="CINE">Cinema</OPTION>
+<OPTION VALUE="COMM">Communication  Studies</OPTION>
+<OPTION VALUE="HLTH">Community &amp; Public Health</OPTION>
+<OPTION VALUE="CAD">Computer Aided Drafting</OPTION>
+<OPTION VALUE="MABS">Computer Applications</OPTION>
+<OPTION VALUE="CNIT">Computer Networking &amp; InfoTech</OPTION>
+<OPTION VALUE="CS">Computer Science</OPTION>
+<OPTION VALUE="CM">Construction Management</OPTION>
+<OPTION VALUE="CNST">Construction Trades</OPTION>
+<OPTION VALUE="CAHS">Culinary Arts &amp; Hospitality</OPTION>
+<OPTION VALUE="DANC">Dance</OPTION>
+<OPTION VALUE="DENT">Dental Assisting</OPTION>
+<OPTION VALUE="DMI">Diagnostic Medical Imaging</OPTION>
+<OPTION VALUE="DSPS">Disablty Serv &amp; Prog for Stdnt</OPTION>
+<OPTION VALUE="ECHO">Echocardiography</OPTION>
+<OPTION VALUE="ECON">Economics</OPTION>
+<OPTION VALUE="ECGT">Electrocardiograph Technician</OPTION>
+<OPTION VALUE="ELEC">Electronics</OPTION>
+<OPTION VALUE="EMT">Emergency Medical Technician</OPTION>
+<OPTION VALUE="ENRG">Energy</OPTION>
+<OPTION VALUE="ENGN">Engineering</OPTION>
+<OPTION VALUE="ET">Engineering Technology</OPTION>
+<OPTION VALUE="ENGL">English</OPTION>
+<OPTION VALUE="ESL">English As Second Language</OPTION>
+<OPTION VALUE="ENTR">Entrepreneurship</OPTION>
+<OPTION VALUE="O H">Environmental Horticulture</OPTION>
+<OPTION VALUE="ENVS">Environmental Science&amp; Sustain</OPTION>
+<OPTION VALUE="FASH">Fashion</OPTION>
+<OPTION VALUE="F SC">Fire Science Technology</OPTION>
+<OPTION VALUE="R F">Floristry</OPTION>
+<OPTION VALUE="FREN">French</OPTION>
+<OPTION VALUE="GNBS">General Business</OPTION>
+<OPTION VALUE="GEOG">Geography</OPTION>
+<OPTION VALUE="GEOL">Geology</OPTION>
+<OPTION VALUE="HCT">Health Care Technology</OPTION>
+<OPTION VALUE="HIT">Health Information Technology</OPTION>
+<OPTION VALUE="HIST">History</OPTION>
+<OPTION VALUE="HUM">Humanities</OPTION>
+<OPTION VALUE="PE A">Intercollegiate Athletics</OPTION>
+<OPTION VALUE="IDST">Interdisciplinary Studies</OPTION>
+<OPTION VALUE="INTD">Interior Design</OPTION>
+<OPTION VALUE="ITAL">Italian</OPTION>
+<OPTION VALUE="JAPA">Japanese</OPTION>
+<OPTION VALUE="JOUR">Journalism</OPTION>
+<OPTION VALUE="LGBT">LGBT Studies</OPTION>
+<OPTION VALUE="LBCS">Labor &amp; Community Studies</OPTION>
+<OPTION VALUE="LALS">Latin Am &amp; Latina/o/e/x Study</OPTION>
+<OPTION VALUE="LERN">Learning Assistance</OPTION>
+<OPTION VALUE="LIBR">Library Information Technology</OPTION>
+<OPTION VALUE="MGT">Management</OPTION>
+<OPTION VALUE="MRKT">Marketing</OPTION>
+<OPTION VALUE="MATH">Mathematics</OPTION>
+<OPTION VALUE="MED">Medical Assisting</OPTION>
+<OPTION VALUE="MOTO">Motorcycle</OPTION>
+<OPTION VALUE="MUS">Music</OPTION>
+<OPTION VALUE="NAIS">Native Amer/Indigenous Studies</OPTION>
+<OPTION VALUE="VOCN">Nursing - Licensed Vocational</OPTION>
+<OPTION VALUE="NURS">Nursing - Registered</OPTION>
+<OPTION VALUE="OCAN">Oceanography</OPTION>
+<OPTION VALUE="EMTP">Paramedic Training</OPTION>
+<OPTION VALUE="PHTC">Pharmacy Technician</OPTION>
+<OPTION VALUE="PHST">Philippine Studies</OPTION>
+<OPTION VALUE="PHIL">Philosophy</OPTION>
+<OPTION VALUE="PHOT">Photography</OPTION>
+<OPTION VALUE="PE">Physical Education</OPTION>
+<OPTION VALUE="PHYC">Physics</OPTION>
+<OPTION VALUE="POLS">Political Science</OPTION>
+<OPTION VALUE="PSYC">Psychology</OPTION>
+<OPTION VALUE="R E">Real Estate</OPTION>
+<OPTION VALUE="SOC">Sociology</OPTION>
+<OPTION VALUE="SPAN">Spanish</OPTION>
+<OPTION VALUE="STAT">Statistics</OPTION>
+<OPTION VALUE="TH A">Theatre Arts</OPTION>
+<OPTION VALUE="VMD">Visual Media Design</OPTION>
+<OPTION VALUE="WGST">Women's and Gender Studies</OPTION>
+<OPTION VALUE="WKEX">Work Experience - Business</OPTION>
+</select>
+</TD>
+</tr>
+</table>
+<table  CLASS="plaintable" style="margin-top:20px;">
+<tr>
+<td CLASS="pllabel"><LABEL for=crse_id><SPAN class="fieldlabeltext">Course Number: </SPAN></LABEL></td>
+<td colspan="7" CLASS="pldefault"><input type="text" name="sel_crse" size="6" maxlength="5" ID="crse_id" /></td>
+</tr>
+<tr>
+<tr>
+<td CLASS="pllabel"><LABEL for=title_id><SPAN class="fieldlabeltext">Title: </SPAN></LABEL></td>
+<td colspan="7" CLASS="pldefault"><input type="text" name="sel_title" size="33" maxlength="30" ID="title_id" /></td>
+</tr>
+<tr>
+<td CLASS="pllabel"><LABEL for=schd_id><SPAN class="fieldlabeltext">Schedule Type: </SPAN></LABEL></td>
+<TD COLSPAN="7" CLASS="pldefault">
+<select name="sel_schd" size="3" MULTIPLE ID="schd_id">
+<OPTION VALUE="%" SELECTED>All</OPTION>
+<OPTION VALUE="O">Online Learning</OPTION>
+</select>
+</TD>
+</tr>
+<tr>
+<td CLASS="pllabel"><LABEL for=credit_id_from><SPAN class="fieldlabeltext">Credit Range: </SPAN></LABEL></td>
+<TD COLSPAN="7" CLASS="pldefault">
+<input type="text" name="sel_from_cred" size="11" maxlength="10" ID="credit_id_from" />
+ hours to  
+<LABEL for=credit_id_to><SPAN class="fieldlabeltextinvisible">Credit Range To:</SPAN></LABEL>
+<input type="text" name="sel_to_cred" size="11" maxlength="10" ID="credit_id_to" />
+ hours
+</TD>
+</tr>
+<tr>
+<td CLASS="pllabel"><LABEL for=camp_id><SPAN class="fieldlabeltext">Campus: </SPAN></LABEL></td>
+<TD COLSPAN="7" CLASS="pldefault">
+<select name="sel_camp" size="3" MULTIPLE ID="camp_id">
+<OPTION VALUE="%" SELECTED>All</OPTION>
+<OPTION VALUE="C">Chinatown/North Beach</OPTION>
+<OPTION VALUE="D">Downtown</OPTION>
+<OPTION VALUE="E">Evans</OPTION>
+<OPTION VALUE="J">John Adams</OPTION>
+<OPTION VALUE="M">Mission</OPTION>
+<OPTION VALUE="P">Ocean</OPTION>
+<OPTION VALUE="L">Online</OPTION>
+<OPTION VALUE="N">Other Sites</OPTION>
+</select>
+</TD>
+</tr>
+<tr>
+<td CLASS="pllabel"><LABEL for=ptrm_id><SPAN class="fieldlabeltext">Part of Term: </SPAN></LABEL><br />     <SPAN class="fieldsmalltext">Non-date based courses only</SPAN></td>
+<TD COLSPAN="7" CLASS="pldefault">
+<select name="sel_ptrm" size="3" MULTIPLE ID="ptrm_id">
+<OPTION VALUE="%" SELECTED>All</OPTION>
+<OPTION VALUE="D">12 week session</OPTION>
+<OPTION VALUE="C">16 week session</OPTION>
+<OPTION VALUE="A">1st Half Term Session</OPTION>
+<OPTION VALUE="B">2nd Half Term Session</OPTION>
+<OPTION VALUE="M">4 week session I</OPTION>
+<OPTION VALUE="N">4 week session II</OPTION>
+<OPTION VALUE="J">6 week session I</OPTION>
+<OPTION VALUE="K">6 week session II</OPTION>
+<OPTION VALUE="L">6 week session III</OPTION>
+<OPTION VALUE="E">8 week session I</OPTION>
+<OPTION VALUE="F">8 week session II</OPTION>
+<OPTION VALUE="1">Full Term</OPTION>
+<OPTION VALUE="O">Not Full Term</OPTION>
+<OPTION VALUE="Q">SFUSD Dual Enrollment</OPTION>
+<OPTION VALUE="3">Special - No Holidays</OPTION>
+</select>
+</TD>
+</tr>
+<tr>
+<td CLASS="pllabel"><LABEL for=sess_id><SPAN class="fieldlabeltext">Session: </SPAN></LABEL></td>
+<TD COLSPAN="7" CLASS="pldefault">
+<select name="sel_sess" size="3" MULTIPLE ID="sess_id">
+<OPTION VALUE="%" SELECTED>All</OPTION>
+<OPTION VALUE="D">Day</OPTION>
+<OPTION VALUE="E">Evening</OPTION>
+<OPTION VALUE="W">Weekend</OPTION>
+</select>
+</TD>
+</tr>
+<tr>
+<td CLASS="pllabel"><LABEL for=attr_id><SPAN class="fieldlabeltext">Attribute Type: </SPAN></LABEL></td>
+<TD COLSPAN="7" CLASS="pldefault">
+<select name="sel_attr" size="3" MULTIPLE ID="attr_id">
+<OPTION VALUE="%" SELECTED>All</OPTION>
+<OPTION VALUE="AFAM"> African American Studies</OPTION>
+<OPTION VALUE="ASAM"> Asian American Studies</OPTION>
+<OPTION VALUE="ASIA"> Asian Studies</OPTION>
+<OPTION VALUE="HON*"> Honors Available</OPTION>
+<OPTION VALUE="IDST"> Interdisciplinary Studies</OPTION>
+<OPTION VALUE="LGBT"> LGBT Studies</OPTION>
+<OPTION VALUE="LABR"> Labor &amp; Community Studies</OPTION>
+<OPTION VALUE="LATN"> Latin Am &amp; Latina/o/e/x Study</OPTION>
+<OPTION VALUE="METR"> Metro Transfer Program</OPTION>
+<OPTION VALUE="PHII"> Philippine Studies</OPTION>
+<OPTION VALUE="WGST"> Women's and Gender Studies</OPTION>
+<OPTION VALUE="WRKX"> Work Experience</OPTION>
+<OPTION VALUE="SF1A">CCSF 1A: English Composition</OPTION>
+<OPTION VALUE="SF1B">CCSF 1B: Comm/Critical Thnk</OPTION>
+<OPTION VALUE="SF2">CCSF 2: Mathematics</OPTION>
+<OPTION VALUE="SF3">CCSF 3: Arts and Humanities</OPTION>
+<OPTION VALUE="SF4">CCSF 4: Social/Behavioral Sci</OPTION>
+<OPTION VALUE="SF5">CCSF 5: Natural Sciences</OPTION>
+<OPTION VALUE="SF6">CCSF 6: Ethnic Studies</OPTION>
+<OPTION VALUE="SFHW">CCSF Grad: Health &amp; Wellness</OPTION>
+<OPTION VALUE="SFUS">CCSF Grad: U.S. History/Gov't</OPTION>
+<OPTION VALUE="CS1A">CalGETC 1A: English Comp</OPTION>
+<OPTION VALUE="CS1B">CalGETC 1B: Critical Thnk/Comp</OPTION>
+<OPTION VALUE="CS1C">CalGETC 1C: Oral Communication</OPTION>
+<OPTION VALUE="CS2">CalGETC 2: Math &amp; Quant Reason</OPTION>
+<OPTION VALUE="CS3A">CalGETC 3A: Arts</OPTION>
+<OPTION VALUE="CS3B">CalGETC 3B: Humanities</OPTION>
+<OPTION VALUE="CS4">CalGETC 4: Social/Behavioral</OPTION>
+<OPTION VALUE="CS5A">CalGETC 5A: Physical Sciences</OPTION>
+<OPTION VALUE="CS5B">CalGETC 5B: Biological Science</OPTION>
+<OPTION VALUE="CS5C">CalGETC 5C: Science Laboratory</OPTION>
+<OPTION VALUE="CS6">CalGETC 6: Ethnic Studies</OPTION>
+<OPTION VALUE="INCO">InsMa: CCSF-Purchased Material</OPTION>
+<OPTION VALUE="INLO">InsMa: Low-Cost Material</OPTION>
+<OPTION VALUE="INNO">InsMa: No Course Materials</OPTION>
+<OPTION VALUE="AAZT">InsMa: No-Cost Digital</OPTION>
+<OPTION VALUE="INMX">InsMa: No-Cost Mixture</OPTION>
+<OPTION VALUE="INOE">InsMa: No-Cost OER</OPTION>
+<OPTION VALUE="INNT">InsMa: No-Cost, Not OER</OPTION>
+</select>
+</TD>
+</tr>
+<tr>
+<td CLASS="pllabel">Start Time: </td>
+<TD COLSPAN="2" CLASS="pldefault">
+<LABEL for=begin_hh_id><SPAN class="fieldlabeltextinvisible">Start Time: hour</SPAN></LABEL>
+Hour <select name="begin_hh" size="1" ID="begin_hh_id">
+<OPTION VALUE="0"> 00</OPTION>
+<OPTION VALUE="1"> 01</OPTION>
+<OPTION VALUE="2"> 02</OPTION>
+<OPTION VALUE="3"> 03</OPTION>
+<OPTION VALUE="4"> 04</OPTION>
+<OPTION VALUE="5"> 05</OPTION>
+<OPTION VALUE="6"> 06</OPTION>
+<OPTION VALUE="7"> 07</OPTION>
+<OPTION VALUE="8"> 08</OPTION>
+<OPTION VALUE="9"> 09</OPTION>
+<OPTION VALUE="10"> 10</OPTION>
+<OPTION VALUE="11"> 11</OPTION>
+<OPTION VALUE="12"> 12</OPTION>
+</select>
+</TD>
+<TD COLSPAN="2" CLASS="pldefault">
+<LABEL for=begin_mi_id><SPAN class="fieldlabeltextinvisible">Minute</SPAN></LABEL>
+Minute <select name="begin_mi" size="1" ID="begin_mi_id">
+<OPTION VALUE="0"> 00</OPTION>
+<OPTION VALUE="5"> 05</OPTION>
+<OPTION VALUE="10"> 10</OPTION>
+<OPTION VALUE="15"> 15</OPTION>
+<OPTION VALUE="20"> 20</OPTION>
+<OPTION VALUE="25"> 25</OPTION>
+<OPTION VALUE="30"> 30</OPTION>
+<OPTION VALUE="35"> 35</OPTION>
+<OPTION VALUE="40"> 40</OPTION>
+<OPTION VALUE="45"> 45</OPTION>
+<OPTION VALUE="50"> 50</OPTION>
+<OPTION VALUE="55"> 55</OPTION>
+</select>
+</TD>
+<TD COLSPAN="3" CLASS="pldefault">
+<LABEL for=begin_ap_id><SPAN class="fieldlabeltextinvisible">am/pm</SPAN></LABEL>
+am/pm <select name="begin_ap" size="1" ID="begin_ap_id">
+<OPTION VALUE="a">am</OPTION>
+<OPTION VALUE="p">pm</OPTION>
+</select>
+</TD>
+</tr>
+<tr>
+<td CLASS="pllabel">End Time: </td>
+<TD COLSPAN="2" CLASS="pldefault">
+<LABEL for=end_hh_id><SPAN class="fieldlabeltextinvisible">End Time: hour</SPAN></LABEL>
+Hour <select name="end_hh" size="1" ID="end_hh_id">
+<OPTION VALUE="0"> 00</OPTION>
+<OPTION VALUE="1"> 01</OPTION>
+<OPTION VALUE="2"> 02</OPTION>
+<OPTION VALUE="3"> 03</OPTION>
+<OPTION VALUE="4"> 04</OPTION>
+<OPTION VALUE="5"> 05</OPTION>
+<OPTION VALUE="6"> 06</OPTION>
+<OPTION VALUE="7"> 07</OPTION>
+<OPTION VALUE="8"> 08</OPTION>
+<OPTION VALUE="9"> 09</OPTION>
+<OPTION VALUE="10"> 10</OPTION>
+<OPTION VALUE="11"> 11</OPTION>
+<OPTION VALUE="12"> 12</OPTION>
+</select>
+</TD>
+<TD COLSPAN="2" CLASS="pldefault">
+<LABEL for=end_mi_id><SPAN class="fieldlabeltextinvisible">Minute</SPAN></LABEL>
+Minute <select name="end_mi" size="1" ID="end_mi_id">
+<OPTION VALUE="0"> 00</OPTION>
+<OPTION VALUE="5"> 05</OPTION>
+<OPTION VALUE="10"> 10</OPTION>
+<OPTION VALUE="15"> 15</OPTION>
+<OPTION VALUE="20"> 20</OPTION>
+<OPTION VALUE="25"> 25</OPTION>
+<OPTION VALUE="30"> 30</OPTION>
+<OPTION VALUE="35"> 35</OPTION>
+<OPTION VALUE="40"> 40</OPTION>
+<OPTION VALUE="45"> 45</OPTION>
+<OPTION VALUE="50"> 50</OPTION>
+<OPTION VALUE="55"> 55</OPTION>
+</select>
+</TD>
+<TD COLSPAN="3" CLASS="pldefault">
+<LABEL for=end_ap_id><SPAN class="fieldlabeltextinvisible">am/pm</SPAN></LABEL>
+am/pm <select name="end_ap" size="1" ID="end_ap_id">
+<OPTION VALUE="a">am</OPTION>
+<OPTION VALUE="p">pm</OPTION>
+</select>
+</TD>
+</tr>
+<tr>
+<td CLASS="pllabel">Days: </td>
+<TD WIDTH=11% CLASS="pldefault">
+<input type="checkbox" name="sel_day" value="m" ID="sel_day_mon_id" />
+<LABEL for=sel_day_mon_id><SPAN class="fieldlabeltextinvisible">Days: Monday</SPAN></LABEL>
+<ABBR title = Monday>Mon</ABBR>
+</TD>
+<TD WIDTH=11% CLASS="pldefault">
+<input type="checkbox" name="sel_day" value="t" ID="sel_day_tue_id" />
+<LABEL for=sel_day_tue_id><SPAN class="fieldlabeltextinvisible">Tuesday</SPAN></LABEL>
+<ABBR title = Tuesday>Tue</ABBR>
+</TD>
+<TD WIDTH=11% CLASS="pldefault">
+<input type="checkbox" name="sel_day" value="w" ID="sel_day_wed_id" />
+<LABEL for=sel_day_wed_id><SPAN class="fieldlabeltextinvisible">Wednesday</SPAN></LABEL>
+<ABBR title = Wednesday>Wed</ABBR>
+</TD>
+<TD WIDTH=11% CLASS="pldefault">
+<input type="checkbox" name="sel_day" value="r" ID="sel_day_thur_id" />
+<LABEL for=sel_day_thur_id><SPAN class="fieldlabeltextinvisible">Thursday</SPAN></LABEL>
+<ABBR title = Thursday>Thur</ABBR>
+</TD>
+<TD WIDTH=11% CLASS="pldefault">
+<input type="checkbox" name="sel_day" value="f" ID="sel_day_fri_id" />
+<LABEL for=sel_day_fri_id><SPAN class="fieldlabeltextinvisible">Friday</SPAN></LABEL>
+<ABBR title = Friday>Fri</ABBR>
+</TD>
+<TD WIDTH=11% CLASS="pldefault">
+<input type="checkbox" name="sel_day" value="s" ID="sel_day_sat_id" />
+<LABEL for=sel_day_sat_id><SPAN class="fieldlabeltextinvisible">Saturday</SPAN></LABEL>
+<ABBR title = Saturday>Sat</ABBR>
+</TD>
+<TD WIDTH=11% CLASS="pldefault">
+<input type="checkbox" name="sel_day" value="u" ID="sel_day_sun_id" />
+<LABEL for=sel_day_sun_id><SPAN class="fieldlabeltextinvisible">Sunday</SPAN></LABEL>
+<ABBR title = Sunday>Sun</ABBR>
+</TD>
+</tr>
+</table>
+<br />
+<input type="submit" value="Class Search" />
+<input type="reset" VALUE="Reset" />
+</form>
+
+<!--  ** START OF twbkwbis.P_CloseDoc **  -->
+<table  CLASS="plaintable" SUMMARY="This is table displays line separator at end of the page." WIDTH="100%" cellSpacing=0 cellPadding=0 border=0><tr><TD class="bgtabon" width="100%" colSpan=2><img src="/wtlgifs/web_transparent.gif" alt="Transparent Image" CLASS="headerImg" TITLE="Transparent Image"  NAME="web_transparent" HSPACE=0 VSPACE=0 BORDER=0 HEIGHT=3 WIDTH=10 /></TD></tr></table>
+<a href="#top" onMouseover="window.status='Skip to top of page'; return true" onMouseout="window.status=''; return true" OnFocus="window.status='Skip to top of page'; return true" onBlur="window.status=''; return true" class="skiplinks">Skip to top of page</a>
+</DIV>
+<div class="footerafterdiv">
+
+</DIV>
+<div class="globalafterdiv">
+
+</DIV>
+<div class="globalfooterdiv">
+
+</DIV>
+<div class="pagefooterdiv">
+<SPAN class="releasetext">Release: 8.7.2.6[CALBSTU:8.17]  </SPAN>
+</DIV>
+<div class="poweredbydiv">
+</DIV>
+<DIV class="div1"></DIV>
+<DIV class="div2"></DIV>
+<DIV class="div3"></DIV>
+<DIV class="div4"></DIV>
+<DIV class="div5"></DIV>
+<DIV class="div6"></DIV>
+<div class="banner_copyright"> <br><h5>© 2026 Ellucian Company L.P. and its affiliates.<br></h5></div>
+</body>
+</html>

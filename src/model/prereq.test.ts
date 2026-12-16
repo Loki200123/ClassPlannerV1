@@ -75,3 +75,17 @@ test('CCSF: exact catalog links; override codes dropped', async () => {
     items: [{ kind: 'other', text: 'Calculus Placement 130' }, c('MATH 110B')],
   });
 });
+
+test('De Anza description: placement exam becomes an alternative', async () => {
+  const { fhdaDescriptionHints } = await import('../adapters/fhda/prereq');
+  const desc = '<section>Prerequisite: PHYS D050 or passing the Physics Placement Exam; MATH D001B or MATH D01BH (may be taken concurrently); *** COURSE DESCRIPTION: ...</section>';
+  const hints = fhdaDescriptionHints(desc);
+  assert.deepEqual([...hints.concurrent], ['MATH 1B', 'MATH 1BH']);
+  assert.equal(hints.alternatives.get('PHYS 50'), 'Passing the Physics Placement Exam');
+  const table = '<table><tbody><tr><td></td><td></td><td></td><td></td><td>Physics (PHYS)</td><td>D050</td><td>De Anza Undergraduate</td><td>C</td><td></td></tr></tbody></table>';
+  const p = parseFhdaPrereqs(table, hints)!;
+  assert.deepEqual(p, { kind: 'any', items: [c('PHYS 50'), { kind: 'other', text: 'Passing the Physics Placement Exam' }] });
+  assert.equal(checkPrereq(p, new Set()), 'maybe');
+  // PHYS 4B's real description has no alternative
+  assert.equal(fhdaDescriptionHints(read('fhda/fixtures/desc-phys4b.html')).alternatives.size, 0);
+});

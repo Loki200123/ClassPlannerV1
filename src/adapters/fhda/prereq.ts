@@ -16,23 +16,51 @@ const decode = (s: string) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-/** Course codes the description says "may be taken concurrently". */
-export function fhdaConcurrentCodes(descriptionHtml: string): Set<string> {
-  const text = decode(descriptionHtml);
-  const clause = text.match(/Prerequisites?:(.*?)(?:\*\*\*|Co-?requisites?:|Advisory:|$)/i)?.[1] ?? '';
-  const out = new Set<string>();
-  for (const part of clause.split(';')) {
-    if (!/concurrent/i.test(part)) continue;
-    for (const m of part.matchAll(/\b([A-Z]{2,5})\s+(D?\d{1,3}[A-Z]{0,3})\b/g)) {
-      const c = normalizeFhdaCode(m[2], m[1]);
-      if (c) out.add(c.code);
-    }
-  }
-  return out;
+export interface FhdaDescriptionHints {
+  /** may be taken in the same term */
+  concurrent: Set<string>;
+  /** course -> another way to meet it the table leaves out ("Physics placement exam") */
+  alternatives: Map<string, string>;
 }
 
+const ALT_RE = /placement|exam\b|test\b|equivalen|consent|permission|assessment/i;
+
+/** Reads the "Prerequisite:" part of the course description for what the table can't say. */
+export function fhdaDescriptionHints(descriptionHtml: string): FhdaDescriptionHints {
+  const text = decode(descriptionHtml);
+  const clause = text.match(/Prerequisites?:(.*?)(?:\*\*\*|Co-?requisites?:|Advisory:|$)/i)?.[1] ?? '';
+  const concurrent = new Set<string>();
+  const alternatives = new Map<string, string>();
+  for (const part of clause.split(';')) {
+    const codes: string[] = [];
+    for (const m of part.matchAll(/\b([A-Z]{2,5})\s+(D?\d{1,3}[A-Z]{0,3})\b/g)) {
+      const c = normalizeFhdaCode(m[2], m[1]);
+      if (c) codes.push(c.code);
+    }
+    if (/concurrent/i.test(part)) codes.forEach((c) => concurrent.add(c));
+    // "PHYS D050 or passing the Physics placement exam" -> PHYS 50 or that exam
+    const alt = part
+      .split(/,?\s+or\s+/i)
+      .find((piece) => ALT_RE.test(piece) && !/\b[A-Z]{2,5}\s+D?\d/.test(piece));
+    if (alt) {
+      const words = alt.replace(/\(.*?\)/g, '').replace(/^(?:and|by|a|the)\s+/i, '').replace(/[.\s]+$/, '').trim();
+      const label = words.charAt(0).toUpperCase() + words.slice(1);
+      if (label) codes.forEach((c) => alternatives.set(c, label));
+    }
+  }
+  return { concurrent, alternatives };
+}
+
+/** @deprecated use fhdaDescriptionHints */
+export const fhdaConcurrentCodes = (html: string) => fhdaDescriptionHints(html).concurrent;
+
 /** The prerequisite table -> tree (null when the class has none). */
-export function parseFhdaPrereqs(tableHtml: string, concurrent: ReadonlySet<string> = new Set()): Prereq | null {
+export function parseFhdaPrereqs(
+  tableHtml: string,
+  hints: ReadonlySet<string> | FhdaDescriptionHints = new Set(),
+): Prereq | null {
+  const { concurrent, alternatives } =
+    hints instanceof Set ? { concurrent: hints, alternatives: new Map<string, string>() } : (hints as FhdaDescriptionHints);
   const body = tableHtml.match(/<tbody>([\s\S]*?)<\/tbody>/i)?.[1];
   if (!body) return null;
   const tokens: PrereqToken[] = [];
@@ -48,7 +76,11 @@ export function parseFhdaPrereqs(tableHtml: string, concurrent: ReadonlySet<stri
     } else {
       const subj = subject.match(/\(([^)]+)\)\s*$/)?.[1] ?? subject;
       const c = normalizeFhdaCode(number, subj);
-      if (c) tokens.push({ kind: 'course', code: c.code, ...(concurrent.has(c.code) && { concurrent: true as const }) });
+      if (c) {
+        const course: Prereq = { kind: 'course', code: c.code, ...(concurrent.has(c.code) && { concurrent: true as const }) };
+        const alt = alternatives.get(c.code);
+        tokens.push(alt ? { kind: 'any', items: [course, { kind: 'other', text: alt }] } : course);
+      }
       else if (subject || number) tokens.push({ kind: 'other', text: `${subject} ${number}`.trim() });
     }
     for (const _ of close.match(/\)/g) ?? []) tokens.push(')');

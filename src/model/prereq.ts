@@ -119,7 +119,7 @@ export function checkPrereq(p: Prereq, done: ReadonlySet<CourseCode>, sameTerm: 
 /** What's still missing, in words: "PHYS 4A", "MATH 1C or MATH 1CH", "MATH 110A or Calculus Placement 110B". */
 export function describeMissing(p: Prereq, done: ReadonlySet<CourseCode>, sameTerm: ReadonlySet<CourseCode> = new Set()): string {
   const words = (x: Prereq, nested: boolean): string => {
-    if (x.kind === 'course') return x.concurrent ? `${x.code} (or take it at the same time)` : x.code;
+    if (x.kind === 'course') return x.concurrent ? `${x.code} (before or in the same term)` : x.code;
     if (x.kind === 'other') return x.text;
     const parts =
       x.kind === 'all'

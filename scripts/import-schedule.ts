@@ -14,7 +14,7 @@ import {
 } from '../src/adapters/fhda/banner';
 import { CCSF_BANNER, ccsfCourseKeys, parseCcsfSeats, parseCcsfSections, parseCcsfTermOption } from '../src/adapters/ccsf/schedule';
 import { ccsfCatalogLinks, ccsfSubjectCatalogUrl, parseCcsfPrereqs } from '../src/adapters/ccsf/prereq';
-import { fhdaConcurrentCodes, parseFhdaPrereqs } from '../src/adapters/fhda/prereq';
+import { fhdaDescriptionHints, parseFhdaPrereqs } from '../src/adapters/fhda/prereq';
 import type { Prereq } from '../src/model/prereq';
 import type { Section } from '../src/model/types';
 import type { ScheduleFile, ScheduleIndex, ScheduleTerm } from '../src/schedule/types';
@@ -213,12 +213,12 @@ async function deAnzaPrereqs(results: Imported[], todo: string[]): Promise<Prere
       try {
         const body = form([['term', termCode], ['courseReferenceNumber', crn]]);
         const table = await client.text('/searchResults/getSectionPrerequisites', body);
-        let concurrent = new Set<string>();
+        let hints = fhdaDescriptionHints('');
         if (/<tbody>/i.test(table)) {
           await sleep(300);
-          concurrent = fhdaConcurrentCodes(await client.text('/searchResults/getCourseDescription', form([['term', termCode], ['courseReferenceNumber', crn]])));
+          hints = fhdaDescriptionHints(await client.text('/searchResults/getCourseDescription', form([['term', termCode], ['courseReferenceNumber', crn]])));
         }
-        out[code] = parseFhdaPrereqs(table, concurrent);
+        out[code] = parseFhdaPrereqs(table, hints);
       } catch (e) {
         console.warn(`    prerequisites for ${code} failed:`, (e as Error).message);
       }
@@ -266,7 +266,7 @@ async function ccsfPrereqs(_results: Imported[], todo: string[]): Promise<Prereq
   return out;
 }
 
-const PREREQ_VERSION = 2;
+const PREREQ_VERSION = 3;
 const PREREQ_MAX_AGE_MS = 7 * 24 * 3600 * 1000; // prerequisites change rarely: re-download weekly
 
 /** Prerequisites saved by an earlier run (if fresh enough), so only new courses are looked up. */

@@ -319,7 +319,7 @@ export function SectionsView({ collegeId, collegeName, defaultTerm, plan, availa
                         plan. Take {l.code} the term after.
                       </>
                     ) : (
-                      <>needs {l.needs} first.</>
+                      <>can’t be taken yet. It needs {l.needs}.</>
                     )}
                   </li>
                 ))}

@@ -17,7 +17,7 @@ jobs:
           get() { echo "== $1" >> summary.txt; curl -sSL -A "$UA" -m 40 -c jar -b jar -o "$2" -w "status %{http_code} size %{size_download} type %{content_type}\n" "$1" >> summary.txt 2>&1 || echo FAILED >> summary.txt; sleep 2; }
           get "$B/bwckschd.p_disp_dyn_sched" terms.html
           echo "-- term options" >> summary.txt; grep -oiE '<option[^>]*value="[^"]*"[^>]*>[^<]*' terms.html | head -20 >> summary.txt
-          T=$(grep -oiE '<option[^>]*value="[0-9]+"[^>]*>[^<]*Spring 2027' terms.html | grep -oE 'value="[0-9]+"' | grep -oE '[0-9]+' | head -1)
+          T=202730
           echo "spring 2027 term = $T" >> summary.txt
           echo "== form" >> summary.txt
           curl -sSL -A "$UA" -m 40 -c jar -b jar -o form.html -X POST "$B/bwckgens.p_proc_term_date" --data "p_calling_proc=bwckschd.p_disp_dyn_sched&p_term=$T" -w "status %{http_code} size %{size_download}\n" >> summary.txt
@@ -30,7 +30,7 @@ jobs:
             echo "$SUBJ sections: $(grep -c 'class="ddtitle"' sec-$SUBJ.html)" >> summary.txt
             sleep 3
           done
-          get "https://www.ccsf.edu/courses" courses.html
+
           get "https://www.ccsf.edu/sites/default/files/2026/document/spring-2027-credit.pdf" spring2027.pdf
           cat summary.txt
       - run: |

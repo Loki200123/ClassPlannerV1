@@ -14,24 +14,21 @@ jobs:
           mkdir -p out && cd out
           UA="ClassPlannerV1 (student project; github.com/Loki200123/ClassPlannerV1)"
           B="https://ords.ccsf.edu:8100/PROD"
-          get() { echo "== $1" >> summary.txt; curl -sSL -A "$UA" -m 40 -c jar -b jar -o "$2" -w "status %{http_code} size %{size_download} type %{content_type}\n" "$1" >> summary.txt 2>&1 || echo FAILED >> summary.txt; sleep 2; }
-          get "$B/bwckschd.p_disp_dyn_sched" terms.html
-          echo "-- term options" >> summary.txt; grep -oiE '<option[^>]*value="[^"]*"[^>]*>[^<]*' terms.html | head -20 >> summary.txt
-          T=202730
-          echo "spring 2027 term = $T" >> summary.txt
-          echo "== form" >> summary.txt
-          curl -sSL -A "$UA" -m 40 -c jar -b jar -o form.html -X POST "$B/bwckgens.p_proc_term_date" --data "p_calling_proc=bwckschd.p_disp_dyn_sched&p_term=$T" -w "status %{http_code} size %{size_download}\n" >> summary.txt
-          grep -oiE 'name="[a-z_]+"' form.html | sort | uniq -c >> summary.txt
+          curl -sSL -A "$UA" -m 40 -o detail.html "$B/bwckschd.p_disp_detail_sched?term_in=202730&crn_in=36717" -w "detail %{http_code} %{size_download} %{time_total}s\n" >> summary.txt
           sleep 2
-          for SUBJ in MATH ENGN; do
-            curl -sSL -A "$UA" -m 60 -c jar -b jar -o "sec-$SUBJ.html" -X POST "$B/bwckschd.p_get_crse_unsec" \
-              --data "term_in=$T&sel_subj=dummy&sel_day=dummy&sel_schd=dummy&sel_insm=dummy&sel_camp=dummy&sel_levl=dummy&sel_sess=dummy&sel_instr=dummy&sel_ptrm=dummy&sel_attr=dummy&sel_subj=$SUBJ&sel_crse=&sel_title=&sel_schd=%25&sel_insm=%25&sel_from_cred=&sel_to_cred=&sel_camp=%25&sel_levl=%25&sel_ptrm=%25&sel_instr=%25&sel_attr=%25&begin_hh=0&begin_mi=0&begin_ap=a&end_hh=0&end_mi=0&end_ap=a" \
-              -w "$SUBJ status %{http_code} size %{size_download}\n" >> summary.txt
-            echo "$SUBJ sections: $(grep -c 'class="ddtitle"' sec-$SUBJ.html)" >> summary.txt
-            sleep 3
-          done
-
-          get "https://www.ccsf.edu/sites/default/files/2026/document/spring-2027-credit.pdf" spring2027.pdf
+          curl -sSL -A "$UA" -m 40 -o form.html -X POST "$B/bwckgens.p_proc_term_date" --data "p_calling_proc=bwckschd.p_disp_dyn_sched&p_term=202730"
+          SUBJ=$(python3 -c "
+          import re,urllib.parse
+          f=open('form.html',encoding='utf-8',errors='replace').read()
+          i=f.find('name=\"sel_subj\"',f.find('name=\"sel_subj\"')+1); j=f.find('</select>',i)
+          print('&'.join('sel_subj='+urllib.parse.quote(v) for v in re.findall(r'VALUE=\"([^\"]+)\"',f[i:j],re.I)))")
+          echo "subject params: ${#SUBJ} chars" >> summary.txt
+          sleep 2
+          curl -sSL -A "$UA" -m 300 -o all.html -X POST "$B/bwckschd.p_get_crse_unsec" \
+            --data "term_in=202730&sel_subj=dummy&sel_day=dummy&sel_schd=dummy&sel_insm=dummy&sel_camp=dummy&sel_levl=dummy&sel_sess=dummy&sel_instr=dummy&sel_ptrm=dummy&sel_attr=dummy&$SUBJ&sel_crse=&sel_title=&sel_schd=%25&sel_insm=%25&sel_from_cred=&sel_to_cred=&sel_camp=%25&sel_levl=%25&sel_ptrm=%25&sel_instr=%25&sel_attr=%25&begin_hh=0&begin_mi=0&begin_ap=a&end_hh=0&end_mi=0&end_ap=a" \
+            -w "all %{http_code} %{size_download} %{time_total}s\n" >> summary.txt
+          echo "all sections: $(grep -c 'CLASS=\"ddtitle\"' all.html)" >> summary.txt
+          gzip -k all.html; rm all.html
           cat summary.txt
       - run: |
           cd out

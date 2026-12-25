@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-25T17:56:43.859Z",
+  "terms": [
+    {
+      "code": "202742",
+      "label": "Spring 2027",
+      "season": "spring",
+      "year": 2027,
+      "collegeId": "deanza",
+      "file": "deanza/202742.json",
+      "sections": 1449,
+      "fetchedAt": "2026-12-25T17:18:08.975Z"
+    },
+    {
+      "code": "202732",
+      "label": "Winter 2027",
+      "season": "winter",
+      "year": 2027,
+      "collegeId": "deanza",
+      "file": "deanza/202732.json",
+      "sections": 1533,
+      "fetchedAt": "2026-12-25T17:18:08.975Z"
+    },
+    {
+      "code": "202730",
+      "label": "Spring 2027",
+      "season": "spring",
+      "year": 2027,
+      "collegeId": "ccsf",
+      "file": "ccsf/202730.json",
+      "sections": 1865,
+      "fetchedAt": "2026-12-25T17:44:45.290Z"
+    }
+  ]
+}
